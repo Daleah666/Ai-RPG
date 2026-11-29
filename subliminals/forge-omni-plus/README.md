@@ -51,13 +51,29 @@ The moon tab in Nova's window. Every evening (after 19:00 by default, you can ch
 
 On Front Stage the 🌀 Forge tab glows gold and says *Tonight's sub* when one is waiting.
 
+## 🐾 Puppy and 🐰 Bunny looks
+
+Two critter-girl looks sit next to 💋 Bimbo in the look row. Omni's own looks live inside its code, so these ride on Bimbo: Bimbo's sound and AI brief, plus their own colors, starter lines, packs and Nova's voice.
+
+- **🐾 Puppy**: caramel and bubblegum, a paw in the logo. The starter lines are collared, praise-hungry and bouncy.
+- **🐰 Bunny**: snowy white and soft pink, bunny ears in the logo. A bunny is Del's own sona.
+- **Starter lines** swap in only if your lines are untouched. Otherwise the **🐾/🐰 starter lines** button brings them in.
+- **Nova** plays along: she's a pup or a bunny too while the look is on. She greets you in that voice, and little paws or bunnies hop over her portrait.
+- **Packs**: 🐾 Puppy and 🐰 Bunny join the Visuals tab. With adult mode on, 🔞🐾 Puppy in heat and 🔞🐰 Bunny in season appear too.
+- **Your sona**: give her a name and a look in Nova's ⚙. Nova uses it while that look is on, and in tonight's subs.
+- Picking any of Omni's looks takes the ears off. The look is remembered between visits, and tonight's sub can pick it.
+
 ## 🔞 Adult mode
 
 Off by default, a switch in Nova's ⚙ settings (or 🔌 on Front Stage). For adults only. When it's on, the 🔞 Adult pack shows up and Nova and tonight's sub may write explicit lines between consenting adults. Nothing about race or ethnicity, ever. How far it goes depends on the brain: Claude often declines explicit lines, and Nova says so in one plain line instead of going quiet. A local model through Front Stage (Ollama, LM Studio or your own server) usually won't decline.
 
 ## When something fails
 
-Nova and every AI button now show the actual reason (a bad key, a timeout, Claude declining, a server that's down) instead of going silent.
+Nova and every AI button now show the actual reason (a bad key, a timeout, Claude declining, a server that's down) instead of going silent. A failed reply in Nova's chat gets a **↻ Try again** button.
+
+## Nova's voice
+
+Pick the voice she reads and trances with in her ⚙, and press **▶ Hear her** to try it.
 
 ## Inside Front Stage
 
@@ -66,7 +82,7 @@ Nova and every AI button now show the actual reason (a bad key, a timeout, Claud
 ## Files
 
 - `originals/forge.html`, `originals/omni.html`: the two source artifacts as published.
-- `plus/`: the add-on (head.js, visual-port.js, brain.js, tonight.js, tail.js, the markup and the CSS).
+- `plus/`: the add-on (head.js, visual-port.js, brain.js, tonight.js, sona.js, tail.js, the markup and the CSS).
 - `vendor/samjs.min.js`: sam-js 0.3.1 from npm, for the extension copy only.
 - `build.py`: writes `index.html` = Omni + the add-on. Omni's own code is never edited.
 
