@@ -7,6 +7,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const safeGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const hasSpeech = 'speechSynthesis' in window;
+// the voice Nova reads and trances with: the one picked in her settings, else a soft English one
+function novaVoicePick(){ if (!hasSpeech) return null; const vs = speechSynthesis.getVoices(), want = safeGet('omniplus.voice'); return (want && vs.find(v => v.name === want)) || vs.find(v => /female|samantha|zira|aria|jenny|ava|google uk english female/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null; }
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const LAYER_IDS = ['foundation', 'current', 'surface'];
 function omniGet(){ try { return OMNI.get() || {}; } catch (e) { return {}; } }

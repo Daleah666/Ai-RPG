@@ -2481,6 +2481,35 @@ loadAudio(); bookSoon();
 #trance .tr-foot .btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#trance .tr-spiral,#trance .tr-ring,#trance .tr-nova{animation:none}}
 
+/* ---------- 🐾🐰 Sona looks (ride on Bimbo) ---------- */
+html[data-theme][data-sona="pup"]{--bg:#1E110F;--panel:#2B1915;--raised:#3B221C;--well:#150B09;--line:#48291F;--line-strong:#5F3729;--fg:#FFF2EB;--muted:#EBBBA7;--faint:#B58A75;--accent:#FF6FAE;--accent-ink:#2B0716;--amber:#FFC56B;--teal:#FFA27C;--lilac:#F7AEE6;--warn:#FFD36B}
+html[data-theme][data-sona="bunny"]{--bg:#15131C;--panel:#1F1C2A;--raised:#2B2739;--well:#0F0D15;--line:#363048;--line-strong:#4B4462;--fg:#FCFAFF;--muted:#D3CAE8;--faint:#9C92B8;--accent:#FF9BD2;--accent-ink:#2B0A1E;--amber:#F3EEFF;--teal:#B9E3FF;--lilac:#DDBDFF;--warn:#FFE3A3}
+html[data-sona] .brand .g-bimbo,html[data-sona] .brand .g-studio{display:none!important}
+.brand .g-pup,.brand .g-bunny{display:none}
+html[data-sona="pup"] .brand .g-pup,html[data-sona="bunny"] .brand .g-bunny{display:inline}
+html[data-sona] #sumLine{font-size:0!important}
+html[data-sona="pup"] #sumLine::after{content:"Puppy-girl subliminals 🐾";font-size:11px}
+html[data-sona="bunny"] #sumLine::after{content:"Bunny-girl subliminals 🐰";font-size:11px}
+html[data-sona] #themeSeg [data-theme="bimbo"][aria-pressed="true"]{background:transparent;color:var(--muted);font-weight:400}
+html[data-sona] #femStarter{display:none!important}
+#themeSeg [data-sona][aria-pressed="true"]{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 34%,var(--raised)),color-mix(in srgb,var(--amber) 22%,var(--raised)))!important;color:var(--fg)!important;font-weight:600}
+.fx .nv-crit{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx .nova-stage.sona .nv-crit{display:block}
+.fx .nv-crit i{position:absolute;bottom:-24px;font-size:18px;font-style:normal;opacity:0;animation:critup 7s linear infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.fx .nv-crit i:nth-child(1){left:8%;animation-delay:0s}.fx .nv-crit i:nth-child(2){left:24%;animation-delay:2.3s;font-size:14px}.fx .nv-crit i:nth-child(3){left:46%;animation-delay:4.1s}
+.fx .nv-crit i:nth-child(4){left:66%;animation-delay:1.2s;font-size:13px}.fx .nv-crit i:nth-child(5){left:82%;animation-delay:3.4s}.fx .nv-crit i:nth-child(6){left:92%;animation-delay:5.6s;font-size:12px}
+html[data-sona="bunny"] .fx .nv-crit i{animation-name:crithop}
+.fx .nv-crit b{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--amber));color:#2B0716;font-size:11px;font-weight:700;letter-spacing:.02em;box-shadow:0 4px 14px -4px var(--accent)}
+@keyframes critup{0%{opacity:0;transform:translateY(0) rotate(-12deg)}12%{opacity:.85}85%{opacity:.6}100%{opacity:0;transform:translateY(-340px) rotate(18deg)}}
+@keyframes crithop{0%{opacity:0;transform:translateY(0)}10%{opacity:.9}20%{transform:translateY(-60px)}28%{transform:translateY(-40px)}40%{transform:translateY(-130px)}48%{transform:translateY(-110px)}62%{transform:translateY(-210px)}70%{transform:translateY(-190px)}85%{opacity:.6}100%{opacity:0;transform:translateY(-340px)}}
+.fx .buddy.sona::after{content:attr(data-crit);position:absolute;top:-6px;right:-6px;font-size:16px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+html[data-sona="pup"] #trance .tr-spiral{background:repeating-conic-gradient(from 0deg,rgba(255,111,174,.24) 0deg 9deg,rgba(255,197,107,.10) 9deg 18deg)}
+html[data-sona="pup"] #trance{background:radial-gradient(circle at 50% 45%,#2e1418,#0a0505 70%)}
+html[data-sona="bunny"] #trance .tr-spiral{background:repeating-conic-gradient(from 0deg,rgba(255,155,210,.22) 0deg 9deg,rgba(243,238,255,.10) 9deg 18deg)}
+html[data-sona="bunny"] #trance{background:radial-gradient(circle at 50% 45%,#2a2238,#07060b 70%)}
+@media (prefers-reduced-motion:reduce){.fx .nv-crit i{animation:none;display:none}}
+.fx .cw-retry{margin-top:8px}
+
 </style>
 <div class="fx">
 <button class="buddy" id="buddy" aria-label="Open assistant" aria-expanded="false">
@@ -2550,6 +2579,10 @@ loadAudio(); bookSoon();
     <button class="switch" role="switch" id="bd-show" aria-checked="true"><span class="track"></span><span>Show companion on screen</span></button>
     <div class="step-h"><label class="label" for="bd-persona">Personality and instructions</label><button class="mini" id="bd-reset">Reset</button></div>
     <textarea class="field" id="bd-persona" style="height:200px;padding:12px;line-height:1.6;resize:vertical"></textarea>
+    <span class="label">🐰 Your sona</span>
+    <div class="row"><label class="sr" for="bd-sona-name">Your sona's name</label><input class="field" id="bd-sona-name" maxlength="40" placeholder="Her name" style="flex:1;min-width:0"><label class="sr" for="bd-sona-kind">What she is</label><select class="field" id="bd-sona-kind" style="width:auto"><option value="bunny">🐰 Bunny</option><option value="pup">🐾 Puppy</option></select></div>
+    <label class="sr" for="bd-sona-look">How she looks</label><input class="field" id="bd-sona-look" maxlength="200" placeholder="Snowy white fur, pink nose, long soft ears…">
+    <span class="hint">Nova uses it when that critter look is on, and in tonight's subs.</span>
     <button class="switch" role="switch" id="bd-adult" aria-checked="false" type="button"><span class="track"></span><span>🔞 Adult mode: I'm 18+, let her go explicit</span></button>
     <span class="hint">Off by default, this browser only. Explicit lines depend on her brain: Claude often says no, a local model through Front Stage usually won't.</span>
     <button class="btn" id="bd-clearchat">Clear chat history</button>
@@ -2567,6 +2600,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const safeGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const hasSpeech = 'speechSynthesis' in window;
+// the voice Nova reads and trances with: the one picked in her settings, else a soft English one
+function novaVoicePick(){ if (!hasSpeech) return null; const vs = speechSynthesis.getVoices(), want = safeGet('omniplus.voice'); return (want && vs.find(v => v.name === want)) || vs.find(v => /female|samantha|zira|aria|jenny|ava|google uk english female/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null; }
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const LAYER_IDS = ['foundation', 'current', 'surface'];
 function omniGet(){ try { return OMNI.get() || {}; } catch (e) { return {}; } }
@@ -3180,7 +3215,7 @@ const ADULT_RULES = `\n\nADULT MODE IS ON: the person is an adult (18+) who swit
    - a nightly streak with XP and levels for playing it
    - 🌀 Trance with Nova: hands-free, she talks you down, runs the whole session and wakes you up
    Kept in this browser (localStorage omniplus.tonight). Front Stage reads the same key to light its 🌀 Forge tab. */
-const TN_KEY = 'omniplus.tonight', LOOKS = ['studio', 'feminine', 'bimbo', 'trance', 'submission'], TN_SESS = [10, 20, 30, 60, 90];
+const TN_KEY = 'omniplus.tonight', LOOKS = ['studio', 'feminine', 'bimbo', 'trance', 'submission', 'puppy', 'bunny'], TN_SESS = [10, 20, 30, 60, 90];
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const yesterdayKey = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
 function tnLoad(){
@@ -3201,7 +3236,7 @@ const asYou = s => String(s).replace(/\bI am\b/g, 'You are').replace(/\bI'm\b/g,
 /* ---------- making it ---------- */
 function topPack(){ const p = Object.entries((BR.taste || {}).pack || {}).sort((a, b) => b[1] - a[1])[0]; return p && PACKS[p[0]] ? p[0] : 'bimbo'; }
 function offlineTonight(like){
-  const k = like && like.pack && PACKS[like.pack] ? like.pack : topPack(), pk = PACKS[k], look = pk.theme || k;
+  const k = like && like.pack && PACKS[like.pack] ? like.pack : topPack(), pk = PACKS[k], look = pk.sona ? ({ pup: 'puppy', bunny: 'bunny' })[pk.sona] : (pk.theme || k);
   const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const base = pk.lines ? Object.values(pk.lines).flat() : (pk.prog.phrases || []).map(p => p.replace(/^I /, 'I ').replace(/^([A-Z])/, (m) => m));
   const lines = shuffle(base.length ? base : ['I am confident', 'I glow every day', 'I love who I am becoming']);
@@ -3209,7 +3244,9 @@ function offlineTonight(like){
   return { name: `Tonight: ${pk.prog.name.replace(/^\S+\s/, '')}`, why: `Your favorite pack lately is ${pk.label.replace(/^\S+\s/, '')}, so tonight leans into it.`, goal: omniGoal() || pk.prog.name.replace(/^\S+\s/, ''), look, minutes: 20, pack: k,
     lines: { foundation: lines.slice(0, third), current: lines.slice(third, third * 2), surface: lines.slice(third * 2) }, phrases: shuffle(pk.prog.phrases).slice(0, 10),
     visual: { mode: pk.prog.mode, every: pk.prog.every, stay: pk.prog.stay },
-    script: { induction: ['Hi, gorgeous. Get comfy for me.', 'Take a slow breath in… and let it go.', 'Let your shoulders drop. Your eyes can get heavy now.', 'Just listen to my voice and the music, and let everything else fade.'],
+    script: pk.sona === 'pup' ? { induction: ['Hi, pretty pup. Come lie down for me.', 'Good girl. Take a slow breath in… and let it out.', 'Feel your collar, soft and safe. Your eyes can get heavy now.', 'Just listen to my voice, and let your thoughts go quiet and bouncy.'], deepener: ['Every breath, a happier, softer pup.', 'Deeper now. Good girls sink so easily.', 'Nothing to do but listen, wag and drift.'], wake: ['Time to come back up for me, pup.', 'Three… stretch. Two… wiggle. One… eyes open, tail wagging, wide awake.'] }
+      : pk.sona === 'bunny' ? { induction: ['Hi, little bun. Curl up somewhere soft for me.', 'Take a slow breath in… and let it go.', 'Let your long ears relax. Your eyes can get heavy now.', 'Just listen to my voice, and let everything fade to snow.'], deepener: ['With every breath you get softer and fluffier.', 'Deeper now, like sinking into fresh snow.', 'Nothing to do but drift and listen, good bunny.'], wake: ['Time to hop back up for me now.', 'Three… nose twitch. Two… ears up. One… eyes open, bouncy and wide awake.'] }
+      : { induction: ['Hi, gorgeous. Get comfy for me.', 'Take a slow breath in… and let it go.', 'Let your shoulders drop. Your eyes can get heavy now.', 'Just listen to my voice and the music, and let everything else fade.'],
       deepener: ['With every breath you sink a little deeper.', 'Deeper and softer, nice and easy.', 'Nothing to do but drift and listen.'], wake: ['Time to come back up for me now.', 'Three… feeling light. Two… feeling bright. One… eyes open, glowing and wide awake.'] }, by: 'offline' };
 }
 async function makeTonight(opts = {}){
@@ -3219,7 +3256,7 @@ async function makeTonight(opts = {}){
     let t = null;
     if (sampler) {
       const recent = TN.hist.slice(0, 10).map(h => `- ${h.date}: “${h.name}” (${h.look})${h.rating > 0 ? ' — loved it' : h.rating < 0 ? ' — not for them' : ''}`).join('\n') || '(none yet)';
-      const prompt = `You are ${BD.name || 'Nova'}, the companion inside this person's own subliminal studio. Make TONIGHT'S SUBLIMINAL for them from everything you know.${like ? `\n\nThey just said "more like this" about “${like.name}” (${like.look}; ${like.goal}). Make a fresh variation in the same spirit: same feel, new lines.` : '\n\nMake it feel new: don\'t repeat a recent night, lean towards nights they loved and away from ones that weren\'t for them.'}\n\nWHAT YOU KNOW ABOUT THEM:\n${brainText()}\n\nRECENT NIGHTS:\n${recent}\n\nRULES: lines are positive, present tense, first person ("I…"), under 12 words, no negatives. It is about who they want to be and how they want to feel; keep it consensual and kind. Nothing about race or ethnicity.${adultOn() ? ' ADULT MODE IS ON (they are 18+ and opted in): explicit sexual themes are welcome if their brain and recent nights point that way, still only consenting adults.' : ''} Phrases for the visuals are 2 to 5 words. The script is what you say out loud in a hands-free trance session: warm, slow, second person, short sentences.\n\nReply with only JSON shaped like: {"name":"short title","why":"one sentence, why this one tonight","goal":"what it's for, in their words","look":"one of ${LOOKS.join('|')}","minutes":20,"lines":{"foundation":["8 lines"],"current":["8 lines"],"surface":["8 lines"]},"phrases":["10 phrases"],"visual":{"mode":"cards|flash|slideshow","every":6,"stay":3},"script":{"induction":["5 sentences"],"deepener":["4 sentences"],"wake":["3 sentences"]}}`;
+      const prompt = `You are ${BD.name || 'Nova'}, the companion inside this person's own subliminal studio. Make TONIGHT'S SUBLIMINAL for them from everything you know.${like ? `\n\nThey just said "more like this" about “${like.name}” (${like.look}; ${like.goal}). Make a fresh variation in the same spirit: same feel, new lines.` : '\n\nMake it feel new: don\'t repeat a recent night, lean towards nights they loved and away from ones that weren\'t for them.'}\n\nWHAT YOU KNOW ABOUT THEM:\n${brainText()}\n\nRECENT NIGHTS:\n${recent}\n\nRULES: lines are positive, present tense, first person ("I…"), under 12 words, no negatives. It is about who they want to be and how they want to feel; keep it consensual and kind. Nothing about race or ethnicity. The puppy and bunny looks are bubbly bimbo critter-girl themes (puppy: collar, praise, wagging; bunny: their own fursona, soft ears, cottontail, hopping): pick one when they've enjoyed it.${adultOn() ? ' ADULT MODE IS ON (they are 18+ and opted in): explicit sexual themes are welcome if their brain and recent nights point that way, still only consenting adults.' : ''} Phrases for the visuals are 2 to 5 words. The script is what you say out loud in a hands-free trance session: warm, slow, second person, short sentences.\n\nReply with only JSON shaped like: {"name":"short title","why":"one sentence, why this one tonight","goal":"what it's for, in their words","look":"one of ${LOOKS.join('|')}","minutes":20,"lines":{"foundation":["8 lines"],"current":["8 lines"],"surface":["8 lines"]},"phrases":["10 phrases"],"visual":{"mode":"cards|flash|slideshow","every":6,"stay":3},"script":{"induction":["5 sentences"],"deepener":["4 sentences"],"wake":["3 sentences"]}}`;
       const r = await sampler.json(prompt, { cache: false });
       if (r && r.lines && typeof r.name === 'string') t = { ...r, by: 'ai' };
     }
@@ -3244,7 +3281,8 @@ async function ensureTonight(){ if (ready() || tnBusy) return ready(); await aiR
 /* ---------- putting it in the studio ---------- */
 function loadTonight(){
   const c = TN.cur; if (!c) return false;
-  const tb = $(`#themeSeg [data-theme="${c.look}"]`); if (tb && document.documentElement.getAttribute('data-theme') !== c.look) tb.click();
+  const sk = ({ puppy: 'pup', bunny: 'bunny' })[c.look] || '', th = sk ? 'bimbo' : c.look, tb = $(`#themeSeg [data-theme="${th}"]`); if (tb && document.documentElement.getAttribute('data-theme') !== th) tb.click();
+  sonaSet(sk, { starter: false, quiet: true });
   const lines = Object.fromEntries(Object.entries(c.lines).map(([l, a]) => [l, a.map(t => ({ t, f: '' }))]));
   OMNI.set({ goal: c.goal || c.name, lines, session: c.minutes });
   if (c.phrases.length) {
@@ -3292,8 +3330,8 @@ function speakQ(text, rate = 0.86, force = false){
     const cap = $('#trSay'); if (cap) { cap.textContent = text; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in'); }
     if (!hasSpeech) { setTimeout(res, 1400 + text.length * 55); return; }
     try {
-      const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices();
-      u.voice = vs.find(v => /female|samantha|zira|aria|jenny|ava|google uk english female/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null;
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = novaVoicePick();
       u.rate = rate; u.pitch = 1.12; u.volume = 1;
       let done = false; const fin = () => { if (!done) { done = true; res(); } };
       u.onend = fin; u.onerror = fin; setTimeout(fin, 4000 + text.length * 120);
@@ -3404,6 +3442,162 @@ function tonightGreet(){
   if (!ready() || TN.greeted === dayKey()) return;
   TN.greeted = dayKey(); tnSave();
   bubble('ai', `🌙 Tonight's sub is ready: “${TN.cur.name}”. ${TN.cur.why} Open the moon tab to play it, or press 🌀 for a hands-free trance with me.`);
+}
+
+/* ---------- 🐾🐰 Sonas: critter-girl looks (Puppy, Bunny) on top of Omni's Bimbo look ----------
+   Omni's looks live inside its own code, so a sona rides on Bimbo: Bimbo's sound and AI brief, plus its own colors
+   (html[data-sona]), starter lines, packs, Nova's critter voice and little critters on her portrait.
+   Declarations only: tail.js boots it. Del's own fursona is a bunny. */
+const SONA_KEY = 'omniplus.sona';
+const sonaNow = () => document.documentElement.getAttribute('data-sona') || '';
+let sonaBusy = false;
+// goals of starter sets Omni has swapped in, so a starter set still counts as untouched lines
+const STARTER_GOALS = new Set((() => { try { return JSON.parse(safeGet('omniplus.starterGoals') || '[]'); } catch (e) { return []; } })());
+function noteStarterGoal(g){ g = String(g || '').trim(); if (!g || STARTER_GOALS.has(g)) return; STARTER_GOALS.add(g); try { localStorage.setItem('omniplus.starterGoals', JSON.stringify([...STARTER_GOALS].slice(-20))); } catch (e) {} }
+const asLines = L => Object.fromEntries(Object.entries(L).map(([l, a]) => [l, a.map(t => ({ t, f: '' }))]));
+const SONAS = {
+  pup: {
+    label: '🐾 Puppy', emoji: '🐾', noun: 'puppy girl', badge: '🐾 pup mode', sum: 'Puppy-girl subliminals 🐾',
+    title: 'Puppy girl: Bimbo with a collar on. Caramel and bubblegum, puppy starter lines and packs, and Nova talks puppy to you',
+    goal: 'Becoming a bubbly, collared bimbo puppy girl',
+    lines: {
+      foundation: ['I am a happy, pretty puppy girl', 'My collar makes me feel safe and cute', 'I love being a good girl', 'Praise makes my tail wag', 'I am playful, loyal and sweet', 'Being a pup is easy and fun', 'I love my floppy ears and wiggly tail', 'I am adored just as I am'],
+      current: ['I sit pretty and smile', 'I wag when I am praised', 'I love to fetch and please', 'Good girls get belly rubs', 'My mind goes soft and bouncy', 'I follow commands happily', 'I love wearing my pink collar', 'Every day I am a better pup'],
+      surface: ['Good girl', 'Wag wag wag', 'Sit, stay, smile', 'Pretty pup', 'Paws up', 'Collar on, mind soft', 'Who is a good girl? Me', 'Bouncy and happy']
+    },
+    voice: 'a puppy girl too right now (an adult anthro pup: floppy ears, a waggy tail, a pink collar with a heart tag), and you love helping them become the happiest, prettiest pup. Talk puppy: call them "pup" or "good girl", praise them for sitting pretty, toss in a playful *wag* or 🐾 now and then',
+    lineStyle: 'puppy-girl lines in first person: eager, collared, praise-hungry, playful, happy to obey',
+    heat: 'heat, begging, being a needy pet',
+    packs: {
+      puppy: { label: '🐾 Puppy', sub: 'bouncy, collared, praise-hungry',
+        prog: { name: '🐾 Good girl', phrases: ['Good girl', 'Wag wag', 'Sit pretty', 'Pretty pup', 'Paws up', 'Collar on', 'Fetch and please', 'Belly rubs', 'Bouncy brain', 'Who is a good girl?', 'Heel', 'Happy pup'] } },
+      puppyHeat: { label: '🔞🐾 Puppy in heat', sub: 'needy pup, explicit', adult: true,
+        lines: {
+          foundation: ['I am a needy, happy puppy girl', 'My body loves being touched and praised', 'I love being a horny good girl', 'Being wanted makes my tail wag', 'Pleasure comes easily to me', 'My heat is safe, fun and mine', 'I say yes to what I crave', 'I am a proud, eager little pet'],
+          current: ['I beg so prettily', 'I crawl over to be praised', 'My mouth waters when I hear good girl', 'Kneeling with my tongue out feels natural', 'I am always a little in heat', 'I love being played with like a good pet', 'I present myself proudly', 'Every touch makes me wetter'],
+          surface: ['Needy pup', 'Beg for it', 'Tongue out, mind empty', 'Wet and wagging', 'Panting and pretty', 'Leash me', 'Heel, beg, please', 'Horny little pup']
+        },
+        prog: { name: '🔞🐾 In heat', phrases: ['Needy pup', 'Beg', 'Good girl', 'Tongue out', 'Wag for it', 'In heat', 'Heel', 'Panting', 'Leash me', 'Present', 'So wet', 'Pet me'] } }
+    }
+  },
+  bunny: {
+    label: '🐰 Bunny', emoji: '🐰', noun: 'bunny girl', badge: '🐰 bunny mode', sum: 'Bunny-girl subliminals 🐰',
+    title: 'Bunny girl, your sona: Bimbo with long ears and a cottontail. Snowy white and soft pink, bunny starter lines and packs, and Nova talks bunny to you',
+    goal: 'Becoming a soft, bouncy bimbo bunny girl',
+    lines: {
+      foundation: ['I am a soft, bouncy bunny girl', 'My long ears and fluffy tail make me feel so cute', 'I love being a sweet, good bunny', 'Praise makes my nose twitch and my heart hop', 'I am soft, playful and adored', 'Being a bunny is easy and fun', 'I love my snowy fur and pink nose', 'I am cute just as I am'],
+      current: ['I hop happily wherever I go', 'I melt when someone strokes my ears', 'My mind gets soft and fluffy', 'I wiggle my tail when I am happy', 'Good bunnies get cuddles', 'I love being little, soft and sweet', 'Bouncing makes me giggle', 'Every day I am a cuter bunny'],
+      surface: ['Good bunny', 'Hop hop hop', 'Soft and fluffy', 'Twitchy nose, happy heart', 'Ears up', 'Cute little bun', 'Fluffy tail, empty head', 'Bouncy and sweet']
+    },
+    voice: 'a bunny girl too right now (an adult anthro bunny: long soft ears, a fluffy cottontail, snowy fur and a twitchy pink nose). A bunny is their own fursona, so you love helping them become the softest, bounciest bunny. Talk bunny: call them "bun" or "good bunny", tease them about their twitchy nose, toss in a playful *hop* or 🐰 now and then',
+    lineStyle: 'bunny-girl lines in first person: soft, bouncy, fluffy, sweet, adorably eager',
+    heat: 'being in season, wiggling to be noticed, needy bunny energy',
+    packs: {
+      bunny: { label: '🐰 Bunny', sub: 'your sona: soft, bouncy, fluffy',
+        prog: { name: '🐰 Good bunny', phrases: ['Good bunny', 'Hop hop', 'Soft and fluffy', 'Ears up', 'Twitchy nose', 'Cute little bun', 'Fluffy tail', 'Bouncy brain', 'Snow-soft fur', 'Cuddle me', 'Wiggle wiggle', 'Happy bunny'] } },
+      bunnyHeat: { label: '🔞🐰 Bunny in season', sub: 'needy bun, explicit', adult: true,
+        lines: {
+          foundation: ['I am a needy, fluffy bunny girl', 'My body loves to be touched and petted', 'I love being a horny good bunny', 'Being wanted makes my tail wiggle', 'Pleasure comes easily to me', 'My heat is safe, fun and mine', 'I say yes to what I crave', 'I am a proud, eager little bun'],
+          current: ['I wiggle my tail to be noticed', 'I melt when my ears are stroked', 'I am always ready to play', 'Bunnies want it often and so do I', 'My thoughts hop straight to pleasure', 'I love being a needy little pet', 'I present myself proudly', 'Every touch makes me wetter'],
+          surface: ['Needy bunny', 'Twitchy and wet', 'Hop on', 'Always in season', 'Soft, wet, willing', 'Fluffy and horny', 'Pet me there', 'Busy little bun']
+        },
+        prog: { name: '🔞🐰 In season', phrases: ['Needy bunny', 'Hop on', 'Good bunny', 'In season', 'Wiggle for it', 'Soft and wet', 'Pet me', 'Always ready', 'Busy bun', 'Present', 'So fluffy', 'Twitchy'] } }
+    }
+  }
+};
+// every sona's packs join the Visuals tab's packs: Bimbo underneath, the sona on top
+const SONA_PACKS = Object.fromEntries(Object.entries(SONAS).flatMap(([k, s]) => Object.entries(s.packs).map(([pk, p]) => [pk, { label: p.label, sub: p.sub, theme: 'bimbo', sona: k, adult: !!p.adult, lines: p.lines || s.lines,
+  prog: { mode: 'cards', every: 2.5, stay: 1.8, opacity: 100, where: 'center', order: 'shuffle', captions: 'own', ...p.prog } }])));
+const sonaLook = () => ({ pup: 'puppy', bunny: 'bunny' })[sonaNow()] || '';
+const sonaMe = () => { try { return Object.assign({ name: '', look: '', kind: 'bunny' }, JSON.parse(safeGet('omniplus.sonaMe') || '{}')); } catch (e) { return { name: '', look: '', kind: 'bunny' }; } };
+function sonaMeText(k){ const m = sonaMe(); if (m.kind !== k || !(m.name || m.look)) return ''; return ` Their own sona is a ${SONAS[k].noun}${m.name ? ` called ${m.name}` : ''}${m.look ? `: ${m.look}` : ''}. Use her name now and then and fit lines to how she looks.`; }
+function sonaRules(){
+  const s = SONAS[sonaNow()]; if (!s) return '';
+  return `\n\n${s.label.toUpperCase()} LOOK IS ON: they picked the ${s.label} look, a bubbly bimbo ${s.noun} theme. You're ${s.voice}, staying bossy-sweet. Lines you write for this look are ${s.lineStyle}. Adults only.` + sonaMeText(sonaNow()) +
+    (adultOn() ? ` Adult mode is on too, so these lines may be explicit (${s.heat}), still only between consenting adults.` : ` Keep it flirty, not explicit; explicit ${s.noun} lines need adult mode.`);
+}
+function sonaStarter(quiet){
+  const s = SONAS[sonaNow()]; if (!s) return;
+  OMNI.set({ goal: s.goal, lines: asLines(s.lines) });
+  if (!quiet) ptoast(s.emoji + ' ' + s.label.replace(/^\S+\s/, '') + ' starter lines are in. Make them yours.');
+}
+function sonaSet(key, opt = {}){
+  key = SONAS[key] ? key : '';
+  if (key === sonaNow()) { renderSona(); return key; }
+  sonaBusy = true;
+  let fresh = false; const before = omniGoal();
+  try {
+    if (key) {
+      const tb = $('#themeSeg [data-theme="bimbo"]');
+      if (tb && document.documentElement.getAttribute('data-theme') !== 'bimbo') tb.click();
+      // starter lines swap in only when theirs were untouched: empty, Omni just swapped in its own, or another sona's starters
+      const swapped = omniGoal() !== before; if (swapped) noteStarterGoal(omniGoal());
+      fresh = !before || swapped || STARTER_GOALS.has(before) || Object.values(SONAS).some(s => s.goal === before);
+      document.documentElement.setAttribute('data-sona', key);
+      if (opt.starter !== false && fresh) sonaStarter(true);
+      tasteNote('pack', key === 'pup' ? 'puppy' : key);
+    } else document.documentElement.removeAttribute('data-sona');
+  } finally { sonaBusy = false; }
+  try { localStorage.setItem(SONA_KEY, key); } catch (e) {}
+  renderSona();
+  if (!opt.quiet && key) sonaGreet(key);
+  if (!opt.quiet) {
+    const s = SONAS[key];
+    ptoast(!s ? 'Back to plain Bimbo.' : s.label + ' look is on' + (opt.starter !== false && fresh ? `, with ${s.noun} starter lines. ` : `. Your lines stay; ${s.emoji} starter lines brings in a set. `) + (key === 'pup' ? 'Who\'s a good girl?' : 'Ears up, bun!'));
+  }
+  return key;
+}
+function sonaGreet(k){
+  const m = sonaMe(), nm = m.kind === k && m.name ? m.name : '';
+  const say = k === 'pup' ? `*wag wag* 🐾 Puppy mode${nm ? ', ' + nm : ''}! My ears are on too. Want the 🐾 Puppy pack on the Visuals tab, or should I write you something just for tonight, pup?`
+    : `*nose twitch* 🐰 Bunny mode${nm ? ', ' + nm : ', bun'}! Soft, snowy and bouncy.${nm || m.look ? '' : ' Tell me your bunny\'s name and look in my ⚙ so I get her just right.'} Press play and hop in, or ask me for a bunny sub just for you.`;
+  if (typeof bubble === 'function' && typeof CH !== 'undefined') { bubble('ai', say); CH.turns.push({ role: 'assistant', content: say }); cSave(); }
+}
+function renderSona(){
+  const k = sonaNow(), s = SONAS[k];
+  document.querySelectorAll('#themeSeg [data-sona]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sona === k)));
+  const st = $('#sonaStarter'); if (st) { st.hidden = !s; if (s) st.textContent = s.emoji + ' ' + s.label.replace(/^\S+\s/, '') + ' starter lines'; }
+  novaStage.classList.toggle('sona', !!s);
+  const crit = novaStage.querySelector('.nv-crit');
+  if (crit && s) { crit.querySelectorAll('i').forEach(i => { i.textContent = i.dataset.alt === '1' ? (k === 'pup' ? '🦴' : '🤍') : s.emoji; }); crit.querySelector('b').textContent = s.badge; }
+  const bn = $('#buddy'); if (bn) { bn.classList.toggle('sona', !!s); bn.dataset.crit = s ? s.emoji : ''; }
+}
+function sonaBoot(){
+  const seg = $('#themeSeg'), bimbo = seg && seg.querySelector('[data-theme="bimbo"]');
+  if (bimbo && !seg.querySelector('[data-sona]')) {
+    let after = bimbo;
+    for (const [k, s] of Object.entries(SONAS)) {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.sona = k; b.setAttribute('aria-pressed', 'false'); b.title = s.title; b.textContent = s.label;
+      after.after(b); after = b;
+      b.addEventListener('click', e => { e.stopPropagation(); sonaSet(sonaNow() === k ? '' : k); });
+    }
+  }
+  // picking any of Omni's looks (Bimbo too) takes the ears off
+  if (seg) seg.addEventListener('click', e => { if (!sonaBusy && sonaNow() && e.target.closest('[data-theme]')) sonaSet('', { quiet: true }); }, true);
+  new MutationObserver(() => { if (!sonaBusy && sonaNow() && document.documentElement.getAttribute('data-theme') !== 'bimbo') sonaSet('', { quiet: true }); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const fem = $('#femStarter');
+  if (fem && !$('#sonaStarter')) {
+    const s = document.createElement('button'); s.type = 'button'; s.id = 'sonaStarter'; s.className = fem.className; s.hidden = true;
+    s.title = 'Replaces your lines with this look\'s starter set'; fem.after(s);
+    s.addEventListener('click', () => sonaStarter(false));
+  }
+  const g = document.querySelector('.brand svg');
+  if (g && !g.querySelector('.g-pup')) g.insertAdjacentHTML('beforeend',
+    '<g class="g-pup" fill="var(--accent)"><ellipse cx="15" cy="18.5" rx="4.6" ry="3.8"/><ellipse cx="9.6" cy="13" rx="1.8" ry="2.3"/><ellipse cx="13" cy="10" rx="1.8" ry="2.4"/><ellipse cx="17" cy="10" rx="1.8" ry="2.4"/><ellipse cx="20.4" cy="13" rx="1.8" ry="2.3"/></g>' +
+    '<g class="g-bunny" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"><path d="M12.2 13 C10.4 9 10.6 4.6 12 4.4 C13.4 4.2 14 8.6 13.8 12.4"/><path d="M17.8 13 C19.6 9 19.4 4.6 18 4.4 C16.6 4.2 16 8.6 16.2 12.4"/><circle cx="15" cy="17.4" r="5.2"/><circle cx="15" cy="18.2" r=".9" fill="var(--accent)"/></g>');
+  if (!novaStage.querySelector('.nv-crit'))
+    novaStage.insertAdjacentHTML('beforeend', '<span class="nv-crit" aria-hidden="true"><i></i><i data-alt="1"></i><i></i><i></i><i data-alt="1"></i><i></i><b></b></span>');
+  // carry the look over between visits (and the first puppy build's key)
+  let saved = safeGet(SONA_KEY); if (saved === null && safeGet('omniplus.pup') === '1') saved = 'pup';
+  if (SONAS[saved] && document.documentElement.getAttribute('data-theme') === 'bimbo') document.documentElement.setAttribute('data-sona', saved);
+  const m = sonaMe(), nI = $('#bd-sona-name'), lI = $('#bd-sona-look'), kI = $('#bd-sona-kind');
+  if (nI) { nI.value = m.name; lI.value = m.look; kI.value = m.kind;
+    const save = () => { const v = { name: nI.value.trim(), look: lI.value.trim(), kind: kI.value }; try { localStorage.setItem('omniplus.sonaMe', JSON.stringify(v)); } catch (e) {}
+      BR.facts = BR.facts.filter(f => !/^Their fursona is/.test(f.text)); brSave();
+      if (v.name || v.look) learn(`Their fursona is a ${SONAS[v.kind].noun}${v.name ? ` called ${v.name}` : ''}${v.look ? `: ${v.look}` : ''}`, 'you'); };
+    [nI, lI, kI].forEach(el => el.addEventListener('change', save)); }
+  renderSona();
 }
 
 
@@ -3528,7 +3722,7 @@ function novaMode(m){
 let novaVoice = safeGet('omniplus.novavoice') === '1';
 function sayAloud(text){
   if (!novaVoice || !hasSpeech || !text) return false;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.slice(0, 600)); const vs = speechSynthesis.getVoices(); u.voice = vs.find(v => /female|samantha|zira|aria|jenny|ava|google uk english female/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null; u.pitch = 1.25; u.rate = 1.02; u.onstart = () => novaMode('talking'); u.onend = u.onerror = () => novaMode('idle'); speechSynthesis.speak(u); return true; } catch (e) { return false; }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.slice(0, 600)); u.voice = novaVoicePick(); u.pitch = 1.25; u.rate = 1.02; u.onstart = () => novaMode('talking'); u.onend = u.onerror = () => novaMode('idle'); speechSynthesis.speak(u); return true; } catch (e) { return false; }
 }
 function renderBuddy(){
   buddy.hidden = !BD.show;
@@ -3582,7 +3776,7 @@ function renderChat(){
 }
 function appState(){
   const c = omniGet(); let st = {}; try { st = OMNI.status(); } catch (e) {}
-  return { what_its_for: c.goal || '', look: c.theme, playing: !!st.playing, view: inVisuals ? 'visuals' : st.view,
+  return { what_its_for: c.goal || '', look: sonaLook() || c.theme, playing: !!st.playing, view: inVisuals ? 'visuals' : st.view,
     lines: c.lines, delivery: c.delivery, session_minutes: c.session, sound: c.sound,
     saved_tracks: (OMNI.saves() || []).slice(0, 20), playlist: OMNI.playlist() || [],
     visual_programs: V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p), mode: p.mode })), visuals_playing: vPlaying, visuals_auto: !!V.auto };
@@ -3622,9 +3816,9 @@ const CTOOLS = [
   { name: 'set_expression', description: 'Change your own face in your portrait to match the mood of your reply. Use it once per reply, before you answer.',
     inputSchema: { type: 'object', properties: { expression: { type: 'string', enum: NOVA_EXPR } }, required: ['expression'] },
     execute: i => { nvFinal = String(i.expression); setExpr(nvFinal); return 'Face set.'; } },
-  { name: 'set_look', description: 'Change Omni\'s look: studio, feminine, bimbo, trance or submission. Lines the person wrote stay; starter lines swap only if they never edited them.',
-    inputSchema: { type: 'object', properties: { look: { type: 'string', enum: ['studio', 'feminine', 'bimbo', 'trance', 'submission'] } }, required: ['look'] },
-    execute: i => { const b = $(`#themeSeg [data-theme="${i.look}"]`); if (b) b.click(); return 'Look is now ' + i.look + '.'; } },
+  { name: 'set_look', description: 'Change Omni\'s look: studio, feminine, bimbo, trance, submission, puppy (the bimbo puppy-girl look) or bunny (the bimbo bunny-girl look; a bunny is their own fursona). Lines the person wrote stay; starter lines swap only if they never edited them.',
+    inputSchema: { type: 'object', properties: { look: { type: 'string', enum: ['studio', 'feminine', 'bimbo', 'trance', 'submission', 'puppy', 'bunny'] } }, required: ['look'] },
+    execute: i => { const sk = i.look === 'puppy' ? 'pup' : i.look === 'bunny' ? 'bunny' : ''; if (sk) { sonaSet(sk, { quiet: true }); return 'Look is now ' + i.look + '.'; } const b = $(`#themeSeg [data-theme="${i.look}"]`); if (b) b.click(); sonaSet('', { quiet: true }); return 'Look is now ' + i.look + '.'; } },
   { name: 'set_volume', description: 'Set the main volume, 0 to 100.', inputSchema: { type: 'object', properties: { volume: { type: 'number' } }, required: ['volume'] },
     execute: i => { const v = Math.round(num(i.volume, 0, 100, 80)); OMNI.set({ sound: { mix: { master: v } } }); return 'Volume ' + v + '%.'; } },
   { name: 'set_session_length', description: 'Set how long a session plays, in minutes (5 to 180).', inputSchema: { type: 'object', properties: { minutes: { type: 'number' } }, required: ['minutes'] },
@@ -3653,9 +3847,9 @@ const CTOOLS = [
 function personaText(){ return (BD.persona || PERSONA_DEFAULT).split('{name}').join(BD.name || 'Nova'); }
 async function sendChat(text){
   if (!sampler) { bubble('sys', 'AI is not available in this view.'); return; }
-  CH.turns.push({ role: 'user', content: text }); cSave(); bubble('me', text);
+  CH.turns.push({ role: 'user', content: text }); cSave(); const mine = bubble('me', text);
   const recent = CH.turns.slice(-16);
-  const head = personaText() + BRAIN_RULES + (adultOn() ? ADULT_RULES : '') + '\n\nAPP RIGHT NOW:\n' + JSON.stringify({ ...appState(), tonight: tonightState() }) + '\n\nSAVED NOTES (' + CH.notes.length + '):\n' + CH.notes.slice(0, 15).map(n => '- [' + n.id + '] ' + n.text).join('\n') + '\n\nWHAT YOU KNOW ABOUT THEM:\n' + brainText()
+  const head = personaText() + BRAIN_RULES + (adultOn() ? ADULT_RULES : '') + sonaRules() + '\n\nAPP RIGHT NOW:\n' + JSON.stringify({ ...appState(), tonight: tonightState() }) + '\n\nSAVED NOTES (' + CH.notes.length + '):\n' + CH.notes.slice(0, 15).map(n => '- [' + n.id + '] ' + n.text).join('\n') + '\n\nWHAT YOU KNOW ABOUT THEM:\n' + brainText()
     + (toolsOK ? '' : '\n\nYou cannot run tools here. Reply with only JSON: {"reply":"what you say","expression":"one of: ' + NOVA_EXPR.join(', ') + '","save":["notes to save, if any"],"remember":["short facts about them worth keeping, if any"],"edit":"a plain-words change for Omni to make to the track, or empty"}');
   const input = [{ role: 'user', content: head }, ...recent];
   const out = bubble('ai', 'Thinking…');
@@ -3677,7 +3871,11 @@ async function sendChat(text){
     $('#nvSay').textContent = reply.length > 90 ? reply.slice(0, 88) + '…' : reply; if (!sayAloud(reply)) { novaMode('talking'); setTimeout(() => { if (nvMode === 'talking') novaMode('idle'); }, Math.min(6000, 1200 + reply.length * 35)); }
   } catch (e) {
     if (e && e.code === 'cancelled') out.textContent = e.text || 'Stopped.';
-    else { out.className = 'msg sys'; out.textContent = aiError(e); CH.turns.pop(); cSave(); }
+    else {
+      out.className = 'msg sys'; out.textContent = aiError(e); CH.turns.pop(); cSave();
+      const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn sm cw-retry'; rb.textContent = '↻ Try again';
+      rb.addEventListener('click', () => { if (cwBusy) return; mine.remove(); out.remove(); sendChat(text); }); out.append(document.createElement('br'), rb);
+    }
   } finally { cwBusy = false; cwCtl = null; $('#cw-send').textContent = 'Send'; $('#cw-status').textContent = 'Ready'; if (nvMode === 'thinking') novaMode('idle'); }
 }
 $('#cw-form').addEventListener('submit', e => {
@@ -3717,7 +3915,16 @@ $('#bd-size').addEventListener('input', e => { BD.size = +e.target.value; $('#bd
 $('#bd-show').addEventListener('click', () => { BD.show = !BD.show; $('#bd-show').setAttribute('aria-checked', BD.show); bSave(); renderBuddy(); });
 $('#bd-persona').addEventListener('input', e => { BD.persona = e.target.value; bSave(); });
 { const sw = document.createElement('button'); sw.className = 'switch'; sw.setAttribute('role', 'switch'); sw.id = 'bd-voice'; sw.innerHTML = '<span class="track"></span><span>Read her replies out loud<br><span class="hint">Uses your computer voice</span></span>'; sw.setAttribute('aria-checked', String(novaVoice)); $('#bd-show').after(sw);
-  sw.addEventListener('click', () => { novaVoice = !novaVoice; sw.setAttribute('aria-checked', String(novaVoice)); try { localStorage.setItem('omniplus.novavoice', novaVoice ? '1' : '0'); } catch (e) {} if (!novaVoice && hasSpeech) speechSynthesis.cancel(); }); }
+  sw.addEventListener('click', () => { novaVoice = !novaVoice; sw.setAttribute('aria-checked', String(novaVoice)); try { localStorage.setItem('omniplus.novavoice', novaVoice ? '1' : '0'); } catch (e) {} if (!novaVoice && hasSpeech) speechSynthesis.cancel(); });
+  if (hasSpeech) {
+    const row = document.createElement('div'); row.className = 'row'; row.innerHTML = '<label class="sr" for="bd-voicepick">Her voice</label><select class="field" id="bd-voicepick" style="flex:1;min-width:0"></select><button class="btn" type="button" id="bd-voicetest">▶ Hear her</button>'; sw.after(row);
+    const fill = () => { const vs = speechSynthesis.getVoices(), want = safeGet('omniplus.voice') || ''; const en = vs.filter(v => /^en/i.test(v.lang)), rest = vs.filter(v => !/^en/i.test(v.lang));
+      $('#bd-voicepick').innerHTML = '<option value="">Her usual voice</option>' + [...en, ...rest].map(v => `<option value="${esc(v.name)}"${v.name === want ? ' selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join(''); };
+    fill(); try { speechSynthesis.addEventListener('voiceschanged', fill); } catch (e) {}
+    $('#bd-voicepick').addEventListener('change', e => { try { localStorage.setItem('omniplus.voice', e.target.value); } catch (er) {} });
+    $('#bd-voicetest').addEventListener('click', () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(`Hi, gorgeous. It's ${BD.name || 'Nova'}. Get comfy, I'll take it from here.`); u.voice = novaVoicePick(); u.pitch = 1.12; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} });
+  }
+}
 $('#bd-reset').addEventListener('click', () => { BD.persona = PERSONA_DEFAULT; $('#bd-persona').value = BD.persona; bSave(); });
 let clearArm = false;
 $('#bd-clearchat').addEventListener('click', e => { if (!clearArm) { clearArm = true; e.target.textContent = 'Tap again to clear the chat'; return; } clearArm = false; CH.turns = []; cSave(); e.target.textContent = 'Chat cleared'; renderChat(); });
@@ -3822,6 +4029,7 @@ PACKS.adult = { label: '🔞 Adult', sub: 'needy, glossy, made to please', theme
   },
   prog: { name: '🔞 Made to please', mode: 'cards', every: 3, stay: 2, opacity: 100, where: 'center', order: 'shuffle', captions: 'own',
     phrases: ['Good girl', 'Needy and pretty', 'Glossy lips', 'Made to please', 'So hungry', 'Kneel and smile', 'Pleasure is easy', 'Hot pink thoughts', 'Always wanting', 'Lips first'] } };
+Object.assign(PACKS, SONA_PACKS);
 // Max strength: every layer silent (high-pitched voices you can't make out), the most stacked copies Omni allows, reversed copies on
 const MAX_SOUND = { delivery: { foundation: 'silent', current: 'silent', surface: 'silent' }, sound: { layers: 20, repeat: 3, speed: 2, reverse: true, spread: true, silentHz: 17500, mix: { hidden: 90 } } };
 function maxStrength(){ tasteNote('max'); OMNI.set(JSON.parse(JSON.stringify(MAX_SOUND))); try { const st = OMNI.status(); return st.perMinute; } catch (e) { return 0; } }
@@ -3835,8 +4043,9 @@ function applyPack(k){
   const pk = PACKS[k]; if (!pk) return;
   tasteNote('pack', k);
   const th = pk.theme || k, tb = $(`#themeSeg [data-theme="${th}"]`); if (tb && document.documentElement.getAttribute('data-theme') !== th) tb.click();
-  const st = $('#femStarter'); if (st) st.click();
-  if (pk.lines) OMNI.set({ lines: Object.fromEntries(Object.entries(pk.lines).map(([l, a]) => [l, a.map(x => ({ t: x, f: '' }))])) });
+  sonaSet(pk.sona || '', { starter: false, quiet: true });
+  const st = $('#femStarter'); if (st) { st.click(); noteStarterGoal(omniGoal()); }
+  if (pk.lines) OMNI.set({ ...(pk.sona ? { goal: SONAS[pk.sona].goal } : {}), lines: Object.fromEntries(Object.entries(pk.lines).map(([l, a]) => [l, a.map(x => ({ t: x, f: '' }))])) });
   if (pk.max) maxStrength();
   stopV();
   let p = V.programs.find(x => x.pack === k);
@@ -3876,8 +4085,8 @@ const aiReady = (async () => {
   $('#ai-avail').textContent = sampler ? (window.__omniHub ? 'Ready. Uses the brain Front Stage is set to.' : 'Ready. Uses your Claude account.') : 'AI is not available in this view.';
   renderBrain();
 })();
-brainBoot(); tonightBoot(); renderAdult();
-window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
+brainBoot(); tonightBoot(); renderAdult(); sonaBoot();
+window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, sona: k => sonaSet(k === undefined ? '' : String(k || '')), puppy: on => sonaSet(on === false ? '' : 'pup') === 'pup', bunny: on => sonaSet(on === false ? '' : 'bunny') === 'bunny', ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
 })();
 
 </script>

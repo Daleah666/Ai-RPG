@@ -120,7 +120,7 @@ function novaMode(m){
 let novaVoice = safeGet('omniplus.novavoice') === '1';
 function sayAloud(text){
   if (!novaVoice || !hasSpeech || !text) return false;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.slice(0, 600)); const vs = speechSynthesis.getVoices(); u.voice = vs.find(v => /female|samantha|zira|aria|jenny|ava|google uk english female/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null; u.pitch = 1.25; u.rate = 1.02; u.onstart = () => novaMode('talking'); u.onend = u.onerror = () => novaMode('idle'); speechSynthesis.speak(u); return true; } catch (e) { return false; }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.slice(0, 600)); u.voice = novaVoicePick(); u.pitch = 1.25; u.rate = 1.02; u.onstart = () => novaMode('talking'); u.onend = u.onerror = () => novaMode('idle'); speechSynthesis.speak(u); return true; } catch (e) { return false; }
 }
 function renderBuddy(){
   buddy.hidden = !BD.show;
@@ -174,7 +174,7 @@ function renderChat(){
 }
 function appState(){
   const c = omniGet(); let st = {}; try { st = OMNI.status(); } catch (e) {}
-  return { what_its_for: c.goal || '', look: c.theme, playing: !!st.playing, view: inVisuals ? 'visuals' : st.view,
+  return { what_its_for: c.goal || '', look: sonaLook() || c.theme, playing: !!st.playing, view: inVisuals ? 'visuals' : st.view,
     lines: c.lines, delivery: c.delivery, session_minutes: c.session, sound: c.sound,
     saved_tracks: (OMNI.saves() || []).slice(0, 20), playlist: OMNI.playlist() || [],
     visual_programs: V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p), mode: p.mode })), visuals_playing: vPlaying, visuals_auto: !!V.auto };
@@ -214,9 +214,9 @@ const CTOOLS = [
   { name: 'set_expression', description: 'Change your own face in your portrait to match the mood of your reply. Use it once per reply, before you answer.',
     inputSchema: { type: 'object', properties: { expression: { type: 'string', enum: NOVA_EXPR } }, required: ['expression'] },
     execute: i => { nvFinal = String(i.expression); setExpr(nvFinal); return 'Face set.'; } },
-  { name: 'set_look', description: 'Change Omni\'s look: studio, feminine, bimbo, trance or submission. Lines the person wrote stay; starter lines swap only if they never edited them.',
-    inputSchema: { type: 'object', properties: { look: { type: 'string', enum: ['studio', 'feminine', 'bimbo', 'trance', 'submission'] } }, required: ['look'] },
-    execute: i => { const b = $(`#themeSeg [data-theme="${i.look}"]`); if (b) b.click(); return 'Look is now ' + i.look + '.'; } },
+  { name: 'set_look', description: 'Change Omni\'s look: studio, feminine, bimbo, trance, submission, puppy (the bimbo puppy-girl look) or bunny (the bimbo bunny-girl look; a bunny is their own fursona). Lines the person wrote stay; starter lines swap only if they never edited them.',
+    inputSchema: { type: 'object', properties: { look: { type: 'string', enum: ['studio', 'feminine', 'bimbo', 'trance', 'submission', 'puppy', 'bunny'] } }, required: ['look'] },
+    execute: i => { const sk = i.look === 'puppy' ? 'pup' : i.look === 'bunny' ? 'bunny' : ''; if (sk) { sonaSet(sk, { quiet: true }); return 'Look is now ' + i.look + '.'; } const b = $(`#themeSeg [data-theme="${i.look}"]`); if (b) b.click(); sonaSet('', { quiet: true }); return 'Look is now ' + i.look + '.'; } },
   { name: 'set_volume', description: 'Set the main volume, 0 to 100.', inputSchema: { type: 'object', properties: { volume: { type: 'number' } }, required: ['volume'] },
     execute: i => { const v = Math.round(num(i.volume, 0, 100, 80)); OMNI.set({ sound: { mix: { master: v } } }); return 'Volume ' + v + '%.'; } },
   { name: 'set_session_length', description: 'Set how long a session plays, in minutes (5 to 180).', inputSchema: { type: 'object', properties: { minutes: { type: 'number' } }, required: ['minutes'] },
@@ -245,9 +245,9 @@ const CTOOLS = [
 function personaText(){ return (BD.persona || PERSONA_DEFAULT).split('{name}').join(BD.name || 'Nova'); }
 async function sendChat(text){
   if (!sampler) { bubble('sys', 'AI is not available in this view.'); return; }
-  CH.turns.push({ role: 'user', content: text }); cSave(); bubble('me', text);
+  CH.turns.push({ role: 'user', content: text }); cSave(); const mine = bubble('me', text);
   const recent = CH.turns.slice(-16);
-  const head = personaText() + BRAIN_RULES + (adultOn() ? ADULT_RULES : '') + '\n\nAPP RIGHT NOW:\n' + JSON.stringify({ ...appState(), tonight: tonightState() }) + '\n\nSAVED NOTES (' + CH.notes.length + '):\n' + CH.notes.slice(0, 15).map(n => '- [' + n.id + '] ' + n.text).join('\n') + '\n\nWHAT YOU KNOW ABOUT THEM:\n' + brainText()
+  const head = personaText() + BRAIN_RULES + (adultOn() ? ADULT_RULES : '') + sonaRules() + '\n\nAPP RIGHT NOW:\n' + JSON.stringify({ ...appState(), tonight: tonightState() }) + '\n\nSAVED NOTES (' + CH.notes.length + '):\n' + CH.notes.slice(0, 15).map(n => '- [' + n.id + '] ' + n.text).join('\n') + '\n\nWHAT YOU KNOW ABOUT THEM:\n' + brainText()
     + (toolsOK ? '' : '\n\nYou cannot run tools here. Reply with only JSON: {"reply":"what you say","expression":"one of: ' + NOVA_EXPR.join(', ') + '","save":["notes to save, if any"],"remember":["short facts about them worth keeping, if any"],"edit":"a plain-words change for Omni to make to the track, or empty"}');
   const input = [{ role: 'user', content: head }, ...recent];
   const out = bubble('ai', 'Thinking…');
@@ -269,7 +269,11 @@ async function sendChat(text){
     $('#nvSay').textContent = reply.length > 90 ? reply.slice(0, 88) + '…' : reply; if (!sayAloud(reply)) { novaMode('talking'); setTimeout(() => { if (nvMode === 'talking') novaMode('idle'); }, Math.min(6000, 1200 + reply.length * 35)); }
   } catch (e) {
     if (e && e.code === 'cancelled') out.textContent = e.text || 'Stopped.';
-    else { out.className = 'msg sys'; out.textContent = aiError(e); CH.turns.pop(); cSave(); }
+    else {
+      out.className = 'msg sys'; out.textContent = aiError(e); CH.turns.pop(); cSave();
+      const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn sm cw-retry'; rb.textContent = '↻ Try again';
+      rb.addEventListener('click', () => { if (cwBusy) return; mine.remove(); out.remove(); sendChat(text); }); out.append(document.createElement('br'), rb);
+    }
   } finally { cwBusy = false; cwCtl = null; $('#cw-send').textContent = 'Send'; $('#cw-status').textContent = 'Ready'; if (nvMode === 'thinking') novaMode('idle'); }
 }
 $('#cw-form').addEventListener('submit', e => {
@@ -309,7 +313,16 @@ $('#bd-size').addEventListener('input', e => { BD.size = +e.target.value; $('#bd
 $('#bd-show').addEventListener('click', () => { BD.show = !BD.show; $('#bd-show').setAttribute('aria-checked', BD.show); bSave(); renderBuddy(); });
 $('#bd-persona').addEventListener('input', e => { BD.persona = e.target.value; bSave(); });
 { const sw = document.createElement('button'); sw.className = 'switch'; sw.setAttribute('role', 'switch'); sw.id = 'bd-voice'; sw.innerHTML = '<span class="track"></span><span>Read her replies out loud<br><span class="hint">Uses your computer voice</span></span>'; sw.setAttribute('aria-checked', String(novaVoice)); $('#bd-show').after(sw);
-  sw.addEventListener('click', () => { novaVoice = !novaVoice; sw.setAttribute('aria-checked', String(novaVoice)); try { localStorage.setItem('omniplus.novavoice', novaVoice ? '1' : '0'); } catch (e) {} if (!novaVoice && hasSpeech) speechSynthesis.cancel(); }); }
+  sw.addEventListener('click', () => { novaVoice = !novaVoice; sw.setAttribute('aria-checked', String(novaVoice)); try { localStorage.setItem('omniplus.novavoice', novaVoice ? '1' : '0'); } catch (e) {} if (!novaVoice && hasSpeech) speechSynthesis.cancel(); });
+  if (hasSpeech) {
+    const row = document.createElement('div'); row.className = 'row'; row.innerHTML = '<label class="sr" for="bd-voicepick">Her voice</label><select class="field" id="bd-voicepick" style="flex:1;min-width:0"></select><button class="btn" type="button" id="bd-voicetest">▶ Hear her</button>'; sw.after(row);
+    const fill = () => { const vs = speechSynthesis.getVoices(), want = safeGet('omniplus.voice') || ''; const en = vs.filter(v => /^en/i.test(v.lang)), rest = vs.filter(v => !/^en/i.test(v.lang));
+      $('#bd-voicepick').innerHTML = '<option value="">Her usual voice</option>' + [...en, ...rest].map(v => `<option value="${esc(v.name)}"${v.name === want ? ' selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join(''); };
+    fill(); try { speechSynthesis.addEventListener('voiceschanged', fill); } catch (e) {}
+    $('#bd-voicepick').addEventListener('change', e => { try { localStorage.setItem('omniplus.voice', e.target.value); } catch (er) {} });
+    $('#bd-voicetest').addEventListener('click', () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(`Hi, gorgeous. It's ${BD.name || 'Nova'}. Get comfy, I'll take it from here.`); u.voice = novaVoicePick(); u.pitch = 1.12; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} });
+  }
+}
 $('#bd-reset').addEventListener('click', () => { BD.persona = PERSONA_DEFAULT; $('#bd-persona').value = BD.persona; bSave(); });
 let clearArm = false;
 $('#bd-clearchat').addEventListener('click', e => { if (!clearArm) { clearArm = true; e.target.textContent = 'Tap again to clear the chat'; return; } clearArm = false; CH.turns = []; cSave(); e.target.textContent = 'Chat cleared'; renderChat(); });
@@ -414,6 +427,7 @@ PACKS.adult = { label: '🔞 Adult', sub: 'needy, glossy, made to please', theme
   },
   prog: { name: '🔞 Made to please', mode: 'cards', every: 3, stay: 2, opacity: 100, where: 'center', order: 'shuffle', captions: 'own',
     phrases: ['Good girl', 'Needy and pretty', 'Glossy lips', 'Made to please', 'So hungry', 'Kneel and smile', 'Pleasure is easy', 'Hot pink thoughts', 'Always wanting', 'Lips first'] } };
+Object.assign(PACKS, SONA_PACKS);
 // Max strength: every layer silent (high-pitched voices you can't make out), the most stacked copies Omni allows, reversed copies on
 const MAX_SOUND = { delivery: { foundation: 'silent', current: 'silent', surface: 'silent' }, sound: { layers: 20, repeat: 3, speed: 2, reverse: true, spread: true, silentHz: 17500, mix: { hidden: 90 } } };
 function maxStrength(){ tasteNote('max'); OMNI.set(JSON.parse(JSON.stringify(MAX_SOUND))); try { const st = OMNI.status(); return st.perMinute; } catch (e) { return 0; } }
@@ -427,8 +441,9 @@ function applyPack(k){
   const pk = PACKS[k]; if (!pk) return;
   tasteNote('pack', k);
   const th = pk.theme || k, tb = $(`#themeSeg [data-theme="${th}"]`); if (tb && document.documentElement.getAttribute('data-theme') !== th) tb.click();
-  const st = $('#femStarter'); if (st) st.click();
-  if (pk.lines) OMNI.set({ lines: Object.fromEntries(Object.entries(pk.lines).map(([l, a]) => [l, a.map(x => ({ t: x, f: '' }))])) });
+  sonaSet(pk.sona || '', { starter: false, quiet: true });
+  const st = $('#femStarter'); if (st) { st.click(); noteStarterGoal(omniGoal()); }
+  if (pk.lines) OMNI.set({ ...(pk.sona ? { goal: SONAS[pk.sona].goal } : {}), lines: Object.fromEntries(Object.entries(pk.lines).map(([l, a]) => [l, a.map(x => ({ t: x, f: '' }))])) });
   if (pk.max) maxStrength();
   stopV();
   let p = V.programs.find(x => x.pack === k);
@@ -468,6 +483,6 @@ const aiReady = (async () => {
   $('#ai-avail').textContent = sampler ? (window.__omniHub ? 'Ready. Uses the brain Front Stage is set to.' : 'Ready. Uses your Claude account.') : 'AI is not available in this view.';
   renderBrain();
 })();
-brainBoot(); tonightBoot(); renderAdult();
-window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
+brainBoot(); tonightBoot(); renderAdult(); sonaBoot();
+window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, sona: k => sonaSet(k === undefined ? '' : String(k || '')), puppy: on => sonaSet(on === false ? '' : 'pup') === 'pup', bunny: on => sonaSet(on === false ? '' : 'bunny') === 'bunny', ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
 })();

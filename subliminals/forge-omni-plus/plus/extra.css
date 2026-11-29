@@ -80,3 +80,32 @@
 #trance .tr-foot{position:absolute;bottom:22px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:.8rem;color:rgba(255,239,248,.7)}
 #trance .tr-foot .btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#trance .tr-spiral,#trance .tr-ring,#trance .tr-nova{animation:none}}
+
+/* ---------- 🐾🐰 Sona looks (ride on Bimbo) ---------- */
+html[data-theme][data-sona="pup"]{--bg:#1E110F;--panel:#2B1915;--raised:#3B221C;--well:#150B09;--line:#48291F;--line-strong:#5F3729;--fg:#FFF2EB;--muted:#EBBBA7;--faint:#B58A75;--accent:#FF6FAE;--accent-ink:#2B0716;--amber:#FFC56B;--teal:#FFA27C;--lilac:#F7AEE6;--warn:#FFD36B}
+html[data-theme][data-sona="bunny"]{--bg:#15131C;--panel:#1F1C2A;--raised:#2B2739;--well:#0F0D15;--line:#363048;--line-strong:#4B4462;--fg:#FCFAFF;--muted:#D3CAE8;--faint:#9C92B8;--accent:#FF9BD2;--accent-ink:#2B0A1E;--amber:#F3EEFF;--teal:#B9E3FF;--lilac:#DDBDFF;--warn:#FFE3A3}
+html[data-sona] .brand .g-bimbo,html[data-sona] .brand .g-studio{display:none!important}
+.brand .g-pup,.brand .g-bunny{display:none}
+html[data-sona="pup"] .brand .g-pup,html[data-sona="bunny"] .brand .g-bunny{display:inline}
+html[data-sona] #sumLine{font-size:0!important}
+html[data-sona="pup"] #sumLine::after{content:"Puppy-girl subliminals 🐾";font-size:11px}
+html[data-sona="bunny"] #sumLine::after{content:"Bunny-girl subliminals 🐰";font-size:11px}
+html[data-sona] #themeSeg [data-theme="bimbo"][aria-pressed="true"]{background:transparent;color:var(--muted);font-weight:400}
+html[data-sona] #femStarter{display:none!important}
+#themeSeg [data-sona][aria-pressed="true"]{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 34%,var(--raised)),color-mix(in srgb,var(--amber) 22%,var(--raised)))!important;color:var(--fg)!important;font-weight:600}
+.fx .nv-crit{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx .nova-stage.sona .nv-crit{display:block}
+.fx .nv-crit i{position:absolute;bottom:-24px;font-size:18px;font-style:normal;opacity:0;animation:critup 7s linear infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.fx .nv-crit i:nth-child(1){left:8%;animation-delay:0s}.fx .nv-crit i:nth-child(2){left:24%;animation-delay:2.3s;font-size:14px}.fx .nv-crit i:nth-child(3){left:46%;animation-delay:4.1s}
+.fx .nv-crit i:nth-child(4){left:66%;animation-delay:1.2s;font-size:13px}.fx .nv-crit i:nth-child(5){left:82%;animation-delay:3.4s}.fx .nv-crit i:nth-child(6){left:92%;animation-delay:5.6s;font-size:12px}
+html[data-sona="bunny"] .fx .nv-crit i{animation-name:crithop}
+.fx .nv-crit b{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--amber));color:#2B0716;font-size:11px;font-weight:700;letter-spacing:.02em;box-shadow:0 4px 14px -4px var(--accent)}
+@keyframes critup{0%{opacity:0;transform:translateY(0) rotate(-12deg)}12%{opacity:.85}85%{opacity:.6}100%{opacity:0;transform:translateY(-340px) rotate(18deg)}}
+@keyframes crithop{0%{opacity:0;transform:translateY(0)}10%{opacity:.9}20%{transform:translateY(-60px)}28%{transform:translateY(-40px)}40%{transform:translateY(-130px)}48%{transform:translateY(-110px)}62%{transform:translateY(-210px)}70%{transform:translateY(-190px)}85%{opacity:.6}100%{opacity:0;transform:translateY(-340px)}}
+.fx .buddy.sona::after{content:attr(data-crit);position:absolute;top:-6px;right:-6px;font-size:16px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+html[data-sona="pup"] #trance .tr-spiral{background:repeating-conic-gradient(from 0deg,rgba(255,111,174,.24) 0deg 9deg,rgba(255,197,107,.10) 9deg 18deg)}
+html[data-sona="pup"] #trance{background:radial-gradient(circle at 50% 45%,#2e1418,#0a0505 70%)}
+html[data-sona="bunny"] #trance .tr-spiral{background:repeating-conic-gradient(from 0deg,rgba(255,155,210,.22) 0deg 9deg,rgba(243,238,255,.10) 9deg 18deg)}
+html[data-sona="bunny"] #trance{background:radial-gradient(circle at 50% 45%,#2a2238,#07060b 70%)}
+@media (prefers-reduced-motion:reduce){.fx .nv-crit i{animation:none;display:none}}
+.fx .cw-retry{margin-top:8px}

@@ -4,7 +4,7 @@
    - a nightly streak with XP and levels for playing it
    - 🌀 Trance with Nova: hands-free, she talks you down, runs the whole session and wakes you up
    Kept in this browser (localStorage omniplus.tonight). Front Stage reads the same key to light its 🌀 Forge tab. */
-const TN_KEY = 'omniplus.tonight', LOOKS = ['studio', 'feminine', 'bimbo', 'trance', 'submission'], TN_SESS = [10, 20, 30, 60, 90];
+const TN_KEY = 'omniplus.tonight', LOOKS = ['studio', 'feminine', 'bimbo', 'trance', 'submission', 'puppy', 'bunny'], TN_SESS = [10, 20, 30, 60, 90];
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const yesterdayKey = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
 function tnLoad(){
@@ -25,7 +25,7 @@ const asYou = s => String(s).replace(/\bI am\b/g, 'You are').replace(/\bI'm\b/g,
 /* ---------- making it ---------- */
 function topPack(){ const p = Object.entries((BR.taste || {}).pack || {}).sort((a, b) => b[1] - a[1])[0]; return p && PACKS[p[0]] ? p[0] : 'bimbo'; }
 function offlineTonight(like){
-  const k = like && like.pack && PACKS[like.pack] ? like.pack : topPack(), pk = PACKS[k], look = pk.theme || k;
+  const k = like && like.pack && PACKS[like.pack] ? like.pack : topPack(), pk = PACKS[k], look = pk.sona ? ({ pup: 'puppy', bunny: 'bunny' })[pk.sona] : (pk.theme || k);
   const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const base = pk.lines ? Object.values(pk.lines).flat() : (pk.prog.phrases || []).map(p => p.replace(/^I /, 'I ').replace(/^([A-Z])/, (m) => m));
   const lines = shuffle(base.length ? base : ['I am confident', 'I glow every day', 'I love who I am becoming']);
@@ -33,7 +33,9 @@ function offlineTonight(like){
   return { name: `Tonight: ${pk.prog.name.replace(/^\S+\s/, '')}`, why: `Your favorite pack lately is ${pk.label.replace(/^\S+\s/, '')}, so tonight leans into it.`, goal: omniGoal() || pk.prog.name.replace(/^\S+\s/, ''), look, minutes: 20, pack: k,
     lines: { foundation: lines.slice(0, third), current: lines.slice(third, third * 2), surface: lines.slice(third * 2) }, phrases: shuffle(pk.prog.phrases).slice(0, 10),
     visual: { mode: pk.prog.mode, every: pk.prog.every, stay: pk.prog.stay },
-    script: { induction: ['Hi, gorgeous. Get comfy for me.', 'Take a slow breath in… and let it go.', 'Let your shoulders drop. Your eyes can get heavy now.', 'Just listen to my voice and the music, and let everything else fade.'],
+    script: pk.sona === 'pup' ? { induction: ['Hi, pretty pup. Come lie down for me.', 'Good girl. Take a slow breath in… and let it out.', 'Feel your collar, soft and safe. Your eyes can get heavy now.', 'Just listen to my voice, and let your thoughts go quiet and bouncy.'], deepener: ['Every breath, a happier, softer pup.', 'Deeper now. Good girls sink so easily.', 'Nothing to do but listen, wag and drift.'], wake: ['Time to come back up for me, pup.', 'Three… stretch. Two… wiggle. One… eyes open, tail wagging, wide awake.'] }
+      : pk.sona === 'bunny' ? { induction: ['Hi, little bun. Curl up somewhere soft for me.', 'Take a slow breath in… and let it go.', 'Let your long ears relax. Your eyes can get heavy now.', 'Just listen to my voice, and let everything fade to snow.'], deepener: ['With every breath you get softer and fluffier.', 'Deeper now, like sinking into fresh snow.', 'Nothing to do but drift and listen, good bunny.'], wake: ['Time to hop back up for me now.', 'Three… nose twitch. Two… ears up. One… eyes open, bouncy and wide awake.'] }
+      : { induction: ['Hi, gorgeous. Get comfy for me.', 'Take a slow breath in… and let it go.', 'Let your shoulders drop. Your eyes can get heavy now.', 'Just listen to my voice and the music, and let everything else fade.'],
       deepener: ['With every breath you sink a little deeper.', 'Deeper and softer, nice and easy.', 'Nothing to do but drift and listen.'], wake: ['Time to come back up for me now.', 'Three… feeling light. Two… feeling bright. One… eyes open, glowing and wide awake.'] }, by: 'offline' };
 }
 async function makeTonight(opts = {}){
@@ -43,7 +45,7 @@ async function makeTonight(opts = {}){
     let t = null;
     if (sampler) {
       const recent = TN.hist.slice(0, 10).map(h => `- ${h.date}: “${h.name}” (${h.look})${h.rating > 0 ? ' — loved it' : h.rating < 0 ? ' — not for them' : ''}`).join('\n') || '(none yet)';
-      const prompt = `You are ${BD.name || 'Nova'}, the companion inside this person's own subliminal studio. Make TONIGHT'S SUBLIMINAL for them from everything you know.${like ? `\n\nThey just said "more like this" about “${like.name}” (${like.look}; ${like.goal}). Make a fresh variation in the same spirit: same feel, new lines.` : '\n\nMake it feel new: don\'t repeat a recent night, lean towards nights they loved and away from ones that weren\'t for them.'}\n\nWHAT YOU KNOW ABOUT THEM:\n${brainText()}\n\nRECENT NIGHTS:\n${recent}\n\nRULES: lines are positive, present tense, first person ("I…"), under 12 words, no negatives. It is about who they want to be and how they want to feel; keep it consensual and kind. Nothing about race or ethnicity.${adultOn() ? ' ADULT MODE IS ON (they are 18+ and opted in): explicit sexual themes are welcome if their brain and recent nights point that way, still only consenting adults.' : ''} Phrases for the visuals are 2 to 5 words. The script is what you say out loud in a hands-free trance session: warm, slow, second person, short sentences.\n\nReply with only JSON shaped like: {"name":"short title","why":"one sentence, why this one tonight","goal":"what it's for, in their words","look":"one of ${LOOKS.join('|')}","minutes":20,"lines":{"foundation":["8 lines"],"current":["8 lines"],"surface":["8 lines"]},"phrases":["10 phrases"],"visual":{"mode":"cards|flash|slideshow","every":6,"stay":3},"script":{"induction":["5 sentences"],"deepener":["4 sentences"],"wake":["3 sentences"]}}`;
+      const prompt = `You are ${BD.name || 'Nova'}, the companion inside this person's own subliminal studio. Make TONIGHT'S SUBLIMINAL for them from everything you know.${like ? `\n\nThey just said "more like this" about “${like.name}” (${like.look}; ${like.goal}). Make a fresh variation in the same spirit: same feel, new lines.` : '\n\nMake it feel new: don\'t repeat a recent night, lean towards nights they loved and away from ones that weren\'t for them.'}\n\nWHAT YOU KNOW ABOUT THEM:\n${brainText()}\n\nRECENT NIGHTS:\n${recent}\n\nRULES: lines are positive, present tense, first person ("I…"), under 12 words, no negatives. It is about who they want to be and how they want to feel; keep it consensual and kind. Nothing about race or ethnicity. The puppy and bunny looks are bubbly bimbo critter-girl themes (puppy: collar, praise, wagging; bunny: their own fursona, soft ears, cottontail, hopping): pick one when they've enjoyed it.${adultOn() ? ' ADULT MODE IS ON (they are 18+ and opted in): explicit sexual themes are welcome if their brain and recent nights point that way, still only consenting adults.' : ''} Phrases for the visuals are 2 to 5 words. The script is what you say out loud in a hands-free trance session: warm, slow, second person, short sentences.\n\nReply with only JSON shaped like: {"name":"short title","why":"one sentence, why this one tonight","goal":"what it's for, in their words","look":"one of ${LOOKS.join('|')}","minutes":20,"lines":{"foundation":["8 lines"],"current":["8 lines"],"surface":["8 lines"]},"phrases":["10 phrases"],"visual":{"mode":"cards|flash|slideshow","every":6,"stay":3},"script":{"induction":["5 sentences"],"deepener":["4 sentences"],"wake":["3 sentences"]}}`;
       const r = await sampler.json(prompt, { cache: false });
       if (r && r.lines && typeof r.name === 'string') t = { ...r, by: 'ai' };
     }
@@ -68,7 +70,8 @@ async function ensureTonight(){ if (ready() || tnBusy) return ready(); await aiR
 /* ---------- putting it in the studio ---------- */
 function loadTonight(){
   const c = TN.cur; if (!c) return false;
-  const tb = $(`#themeSeg [data-theme="${c.look}"]`); if (tb && document.documentElement.getAttribute('data-theme') !== c.look) tb.click();
+  const sk = ({ puppy: 'pup', bunny: 'bunny' })[c.look] || '', th = sk ? 'bimbo' : c.look, tb = $(`#themeSeg [data-theme="${th}"]`); if (tb && document.documentElement.getAttribute('data-theme') !== th) tb.click();
+  sonaSet(sk, { starter: false, quiet: true });
   const lines = Object.fromEntries(Object.entries(c.lines).map(([l, a]) => [l, a.map(t => ({ t, f: '' }))]));
   OMNI.set({ goal: c.goal || c.name, lines, session: c.minutes });
   if (c.phrases.length) {
@@ -116,8 +119,8 @@ function speakQ(text, rate = 0.86, force = false){
     const cap = $('#trSay'); if (cap) { cap.textContent = text; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in'); }
     if (!hasSpeech) { setTimeout(res, 1400 + text.length * 55); return; }
     try {
-      const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices();
-      u.voice = vs.find(v => /female|samantha|zira|aria|jenny|ava|google uk english female/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null;
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = novaVoicePick();
       u.rate = rate; u.pitch = 1.12; u.volume = 1;
       let done = false; const fin = () => { if (!done) { done = true; res(); } };
       u.onend = fin; u.onerror = fin; setTimeout(fin, 4000 + text.length * 120);
