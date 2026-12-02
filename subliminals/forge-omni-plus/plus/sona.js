@@ -24,14 +24,14 @@ const SONAS = {
     heat: 'heat, begging, being a needy pet',
     packs: {
       puppy: { label: '🐾 Puppy', sub: 'bouncy, collared, praise-hungry',
-        prog: { name: '🐾 Good girl', phrases: ['Good girl', 'Wag wag', 'Sit pretty', 'Pretty pup', 'Paws up', 'Collar on', 'Fetch and please', 'Belly rubs', 'Bouncy brain', 'Who is a good girl?', 'Heel', 'Happy pup'] } },
-      puppyHeat: { label: '🔞🐾 Puppy in heat', sub: 'needy pup, explicit', adult: true,
+        prog: { name: '🐾 Good girl', phrases: ['Good girl', 'Wag wag', 'Sit pretty', 'Pretty pup', 'Paws up', 'Collar on', 'Fetch and please', 'Belly rubs', 'Bouncy brain', 'Who is a good girl?', 'Heel', 'Happy pup', 'Flirty pup', 'Tease with my tail'] } },
+      puppyHeat: { label: '🔞🐾 Puppy in heat', sub: 'slutty pup in heat, explicit', adult: true,
         lines: {
-          foundation: ['I am a needy, happy puppy girl', 'My body loves being touched and praised', 'I love being a horny good girl', 'Being wanted makes my tail wag', 'Pleasure comes easily to me', 'My heat is safe, fun and mine', 'I say yes to what I crave', 'I am a proud, eager little pet'],
-          current: ['I beg so prettily', 'I crawl over to be praised', 'My mouth waters when I hear good girl', 'Kneeling with my tongue out feels natural', 'I am always a little in heat', 'I love being played with like a good pet', 'I present myself proudly', 'Every touch makes me wetter'],
-          surface: ['Needy pup', 'Beg for it', 'Tongue out, mind empty', 'Wet and wagging', 'Panting and pretty', 'Leash me', 'Heel, beg, please', 'Horny little pup']
+          foundation: ['I am a needy, slutty puppy girl', 'My body loves being touched, petted and played with', 'I love being a horny good girl', 'Being wanted makes my tail wag and my thighs wet', 'Pleasure comes easily and often to me', 'My heat is safe, fun and mine', 'I say yes to everything I crave', 'My limits and my safeword are always mine'],
+          current: ['I beg so prettily for it', 'I crawl over, wiggling, to be used', 'My mouth waters when I hear good girl', 'Kneeling with my tongue out feels natural', 'I am always in heat and always dripping', 'I love being bred and called a good pet', 'I present myself proudly, tail up', 'Every touch makes me wetter and dumber'],
+          surface: ['Needy slut pup', 'Beg for it', 'Tongue out, mind empty', 'Wet and wagging', 'Panting and dripping', 'Leash me and use me', 'Heel, beg, spread', 'Horny little bitch in heat']
         },
-        prog: { name: '🔞🐾 In heat', phrases: ['Needy pup', 'Beg', 'Good girl', 'Tongue out', 'Wag for it', 'In heat', 'Heel', 'Panting', 'Leash me', 'Present', 'So wet', 'Pet me'] } }
+        prog: { name: '🔞🐾 In heat', phrases: ['Needy pup', 'Beg', 'Good girl', 'Tongue out', 'Wag for it', 'In heat', 'Tail up', 'Panting', 'Leash me', 'Present', 'Dripping', 'Use your pet', 'Breed me', 'Horny bitch'] } }
     }
   },
   bunny: {
@@ -48,14 +48,14 @@ const SONAS = {
     heat: 'being in season, wiggling to be noticed, needy bunny energy',
     packs: {
       bunny: { label: '🐰 Bunny', sub: 'your sona: soft, bouncy, fluffy',
-        prog: { name: '🐰 Good bunny', phrases: ['Good bunny', 'Hop hop', 'Soft and fluffy', 'Ears up', 'Twitchy nose', 'Cute little bun', 'Fluffy tail', 'Bouncy brain', 'Snow-soft fur', 'Cuddle me', 'Wiggle wiggle', 'Happy bunny'] } },
-      bunnyHeat: { label: '🔞🐰 Bunny in season', sub: 'needy bun, explicit', adult: true,
+        prog: { name: '🐰 Good bunny', phrases: ['Good bunny', 'Hop hop', 'Soft and fluffy', 'Ears up', 'Twitchy nose', 'Cute little bun', 'Fluffy tail', 'Bouncy brain', 'Snow-soft fur', 'Cuddle me', 'Wiggle wiggle', 'Happy bunny', 'Flirty bun', 'Shake that cottontail'] } },
+      bunnyHeat: { label: '🔞🐰 Bunny in season', sub: 'slutty bun in season, explicit', adult: true,
         lines: {
-          foundation: ['I am a needy, fluffy bunny girl', 'My body loves to be touched and petted', 'I love being a horny good bunny', 'Being wanted makes my tail wiggle', 'Pleasure comes easily to me', 'My heat is safe, fun and mine', 'I say yes to what I crave', 'I am a proud, eager little bun'],
-          current: ['I wiggle my tail to be noticed', 'I melt when my ears are stroked', 'I am always ready to play', 'Bunnies want it often and so do I', 'My thoughts hop straight to pleasure', 'I love being a needy little pet', 'I present myself proudly', 'Every touch makes me wetter'],
-          surface: ['Needy bunny', 'Twitchy and wet', 'Hop on', 'Always in season', 'Soft, wet, willing', 'Fluffy and horny', 'Pet me there', 'Busy little bun']
+          foundation: ['I am a needy, slutty, fluffy bunny girl', 'My body loves to be touched, petted and played with', 'I love being a horny good bunny', 'Being wanted makes my tail wiggle and my thighs wet', 'Pleasure comes easily and often to me', 'My season is safe, fun and mine', 'I say yes to everything I crave', 'My limits and my safeword are always mine'],
+          current: ['I wiggle my tail so someone grabs it', 'I melt and drip when my ears are stroked', 'I am always ready to be bred', 'Bunnies fuck like bunnies and so do I', 'My thoughts hop straight to sex', 'I love being a horny little fuck bunny', 'I present myself proudly, tail up', 'Every touch makes me wetter and dumber'],
+          surface: ['Needy fuck bunny', 'Twitchy and dripping', 'Hop on', 'Always in season', 'Soft, wet, willing', 'Fluffy and horny', 'Pet me there', 'Bred bunny, happy bunny']
         },
-        prog: { name: '🔞🐰 In season', phrases: ['Needy bunny', 'Hop on', 'Good bunny', 'In season', 'Wiggle for it', 'Soft and wet', 'Pet me', 'Always ready', 'Busy bun', 'Present', 'So fluffy', 'Twitchy'] } }
+        prog: { name: '🔞🐰 In season', phrases: ['Needy bunny', 'Hop on', 'Good bunny', 'In season', 'Wiggle for it', 'Soft and wet', 'Pet me there', 'Always ready', 'Fuck bunny', 'Present', 'Tail up', 'Breed me', 'Dripping', 'Twitchy'] } }
     }
   }
 };
