@@ -307,7 +307,7 @@ $('#bd-file').addEventListener('change', e => {
   img.src = url; e.target.value = '';
 });
 $('#bd-clear').addEventListener('click', () => { BD.img = ''; bSave(); renderBuddy(); });
-$('#bd-adult').addEventListener('click', () => { setAdult(!adultOn()); ptoast(adultOn() ? '🔞 Adult mode is on. The 🔞 Adult pack is on the Visuals tab.' : 'Adult mode is off.'); });
+$('#bd-adult').addEventListener('click', () => { setAdult(!adultOn()); ptoast(adultOn() ? '🔞 Adult mode is on: 🔞 packs are on the Visuals tab and every pack gets dirty lines.' : 'Adult mode is off, and it stays off until you switch it back on.'); });
 $('#bd-name').addEventListener('input', e => { BD.name = e.target.value.slice(0, 30) || 'Nova'; bSave(); renderBuddy(); });
 $('#bd-size').addEventListener('input', e => { BD.size = +e.target.value; $('#bd-size-out').textContent = BD.size + ' px'; bSave(); renderBuddy(); });
 $('#bd-show').addEventListener('click', () => { BD.show = !BD.show; $('#bd-show').setAttribute('aria-checked', BD.show); bSave(); renderBuddy(); });
@@ -436,6 +436,23 @@ PACKS.slutMax = { label: '🔞💋💥 Slutty Bimbo Max', sub: 'filthy detailed 
   },
   prog: { name: '🔞💋💥 Slutty Bimbo Max', mode: 'cards', every: 1.6, stay: 1.2, opacity: 100, where: 'random', order: 'shuffle', captions: 'own',
     phrases: ['Dumb and horny', 'Good girl', 'Wet and willing', 'Mouth open', 'Slut', 'Bimbo slut', 'Fuck me stupid', 'Dripping', 'Use me', 'Cock-drunk', 'Swallow', 'Beg for it', 'Panties soaked', 'Empty head', 'Glossy lips', 'Bend over', 'Needy', 'Made for sex', 'Moan for it', 'Good fucktoy', 'Always ready', 'Say please', 'Horny and happy', 'Thinking pink, thinking dick', 'Giggle and drip'] } };
+// 🔞 Cock Addict: craving, hooked, always thinking about it
+PACKS.cockAddict = { label: '🔞🍆 Cock Addict', sub: 'hooked, craving, always needing more', theme: 'bimbo', adult: true,
+  lines: {
+    foundation: ['I am a cock-hungry bimbo and I love it', 'Craving cock makes me happy and giggly', 'Every day my need for cock grows', 'My mouth feels empty without a cock in it', 'Thinking about cock calms my silly brain', 'I am proud to be a needy cock addict', 'I choose my cravings and they feel so good', 'My limits and my safeword are always mine'],
+    current: ['I think about cock all day long', 'The more I crave, the dumber and happier I get', 'One taste is never enough for me', 'My mouth waters when I picture it', 'I count the minutes until my next fix', 'Sucking cock makes my head go empty and warm', 'Being cock-drunk is my favorite feeling', 'Every session makes my craving stronger'],
+    surface: ['Need cock', 'Hooked and happy', 'Cock-drunk bimbo', 'More, more, more', 'Mouth open, mind empty', 'Craving it', 'Just one more taste', 'Addicted and proud']
+  },
+  prog: { name: '🔞🍆 Hooked', mode: 'cards', every: 2, stay: 1.5, opacity: 100, where: 'center', order: 'shuffle', captions: 'own',
+    phrases: ['Need cock', 'Craving', 'Hooked', 'Cock-drunk', 'More', 'Mouth open', 'Just one taste', 'Addicted', 'Drooling', 'Feed me', 'Always thirsty', 'Cock on the brain', 'Can\'t stop thinking', 'Good little addict'] } };
+// 🔞 while adult mode is on, every pack gets a dose of sexual degradation: her brain, her size, her bimbo-ness, never her worth
+const DEGRADE = {
+  foundation: ['I am a dumb little slut and I love it', 'My tiny body is a pocket-sized fucktoy', 'My pretty head is empty and my holes are not', 'I am a brainless bimbo made for using', 'My limits and my safeword are always mine'],
+  current: ['Being called a dumb slut makes me drip', 'The smaller and dumber I feel, the wetter I get', 'Thinking is hard, so I spread instead', 'Silly sluts like me giggle and obey'],
+  surface: ['Dumb slut', 'Tiny fucktoy', 'Empty head, wet holes', 'Brainless bimbo', 'Pocket-sized slut']
+};
+const DEGRADE_PHRASES = ['Dumb slut', 'Tiny fucktoy', 'Empty head', 'Brainless bimbo', 'Pocket slut', 'Stupid and wet', 'Too dumb to think', 'Fun-sized fucktoy'];
+const withDegrade = L => { if (!adultOn()) return L; const out = {}; for (const k of ['foundation', 'current', 'surface']) out[k] = [...((L || {})[k] || []), ...DEGRADE[k].filter(x => !((L || {})[k] || []).includes(x))]; return out; };
 Object.assign(PACKS, SONA_PACKS);
 // Max strength: every layer silent (high-pitched voices you can't make out), the most stacked copies Omni allows, reversed copies on
 const MAX_SOUND = { delivery: { foundation: 'silent', current: 'silent', surface: 'silent' }, sound: { layers: 20, repeat: 3, speed: 2, reverse: true, spread: true, silentHz: 17500, mix: { hidden: 90 } } };
@@ -452,12 +469,14 @@ function applyPack(k){
   const th = pk.theme || k, tb = $(`#themeSeg [data-theme="${th}"]`); if (tb && document.documentElement.getAttribute('data-theme') !== th) tb.click();
   sonaSet(pk.sona || '', { starter: false, quiet: true });
   const st = $('#femStarter'); if (st) { st.click(); noteStarterGoal(omniGoal()); }
-  if (pk.lines) OMNI.set({ ...(pk.sona ? { goal: SONAS[pk.sona].goal } : {}), lines: Object.fromEntries(Object.entries(pk.lines).map(([l, a]) => [l, a.map(x => ({ t: x, f: '' }))])) });
+  const base = pk.lines || (adultOn() ? (() => { try { const c = OMNI.get().lines || {}; return Object.fromEntries(Object.entries(c).map(([l, a]) => [l, (a || []).map(x => typeof x === 'string' ? x : x.t).filter(Boolean)])); } catch (e) { return null; } })() : null);
+  const L = base && withDegrade(base);
+  if (L) OMNI.set({ ...(pk.sona ? { goal: SONAS[pk.sona].goal } : {}), lines: Object.fromEntries(Object.entries(L).map(([l, a]) => [l, a.map(x => ({ t: x, f: '' }))])) });
   if (pk.max) maxStrength();
   stopV();
   let p = V.programs.find(x => x.pack === k);
   if (!p) { p = newProgram(pk.prog.name); p.pack = k; V.programs.push(p); }
-  Object.assign(p, JSON.parse(JSON.stringify(pk.prog)), { phrases: pk.prog.phrases.join('\n'), on: true });
+  Object.assign(p, JSON.parse(JSON.stringify(pk.prog)), { phrases: (adultOn() ? [...pk.prog.phrases, ...DEGRADE_PHRASES.filter(x => !pk.prog.phrases.includes(x))] : pk.prog.phrases).join('\n'), on: true });
   clampP(p); V.selected = p.id; vsave(); renderVisual();
   syncOn = true; try { localStorage.setItem('omniplus.sync', '1'); } catch (e) {} renderSync();
   ptoast(pk.label + ' pack is in: look, starter lines, sound and visuals. Press play and the visuals come along on the side.');
