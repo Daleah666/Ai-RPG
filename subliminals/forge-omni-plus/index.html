@@ -976,7 +976,7 @@ function tick(){
   const secs = (performance.now() - startedAt) / 1000, m = Math.floor(secs / 60), s = Math.floor(secs % 60);
   $('#time').textContent = m + ':' + String(s).padStart(2, '0') + (C.session > 0 ? ' / ' + C.session + ':00' : '');
   $('#prog').style.width = C.session > 0 ? Math.min(100, secs / (C.session * 60) * 100) + '%' : '0';
-  if (C.session > 0 && secs >= C.session * 60) { stopSession(4); toast('Session finished.'); return; }
+  if (C.session > 0 && secs >= C.session * 60) { startedAt = performance.now(); emit('loop'); }
   tickT = setTimeout(tick, 500);
 }
 function renderTransport(){
@@ -986,7 +986,7 @@ function renderTransport(){
   $('#play').setAttribute('aria-label', playing ? 'Stop' : 'Play');
   const hid = hiddenLayers().filter(l => layerText(l.id).length || recBuf[l.id]).length;
   $('#barSub').textContent = band().name + ' ' + C.sound.beat + ' Hz ' + resolveMode() + ' · ' + (hid ? plural(hid, 'hidden layer') : 'nothing hidden') + ' · ≈ ' + fmtN(repStats().perMin) + ' a minute';
-  if (!playing) { $('#barTitle').textContent = C.goal || 'Ready'; $('#time').textContent = C.session > 0 ? C.session + ' min' : 'No limit'; $('#prog').style.width = '0'; }
+  if (!playing) { $('#barTitle').textContent = C.goal || 'Ready'; $('#time').textContent = C.session > 0 ? C.session + ' min loop' : 'Loops until stopped'; $('#prog').style.width = '0'; }
   if (MAP) mapKick();
 }
 
@@ -1346,7 +1346,7 @@ $('#moreKnobs').innerHTML = LBL('Tones') + SEG('sound.mode', MODES, 'How the ton
   LBL('Voice') + SEG('sound.voiceSrc', [['robot', 'Robot'], ['computer', 'Computer']], 'Voice') + '<span class="hint" id="voiceHint"></span><select class="field" id="osVoice" hidden aria-label="Computer voice"><option value="">The computer\'s usual voice</option></select>' +
   LBL('Recordings') + '<span class="hint">A recording replaces the voice for its layer. Drop one on its row.</span><div class="slots">' + LAYERS.map(l => SLOT('rec:' + l.id, l.name, l.tint)).join('') + '</div>' +
   LBL('Your music') + '<div class="slots">' + SLOT('music', 'Music', 'var(--accent)') + '</div>' + SL('Music', 'sound.mix.music', 0, 100, 1, 'p100') + SL('Spoken lines', 'sound.mix.voice', 0, 100, 1, 'p100');
-$('#sessionPick').innerHTML = SESSIONS.map(m => `<option value="${m}">${m ? m + ' minute session' : 'No time limit'}</option>`).join('');
+$('#sessionPick').innerHTML = SESSIONS.map(m => `<option value="${m}">${m ? 'Loop every ' + m + ' minutes' : 'Loop, no timer'}</option>`).join('');
 $('#exportSeg').innerHTML = EXPORTS.map(m => `<button type="button" data-v="${m}" aria-pressed="false">${m} min</button>`).join('');
 $('#exportSeg').dataset.k = 'sound.exportMin'; $('#exportSeg').dataset.t = 'n';
 let presetFor = null;
@@ -1384,7 +1384,7 @@ function renderStats(){
   const st = repStats();
   $('#perMin').textContent = st.perMin ? '≈ ' + fmtN(st.perMin) : '0';
   $('#perSes').textContent = st.session ? '≈ ' + fmtN(st.session) : C.session ? '0' : '∞';
-  $('#perSesL').textContent = C.session ? 'in ' + C.session + ' minutes' : 'no time limit';
+  $('#perSesL').textContent = C.session ? 'each ' + C.session + ' minute loop' : 'loops until you stop';
   renderSpec();
   // the map's line too, so every number on screen agrees
   const ms = $('#mapSpec'); if (ms) ms.textContent = specText();
@@ -1808,7 +1808,7 @@ const sigOf = c => JSON.stringify(trackOf(c));
 let SAVES = readLS(SAVES_KEY, []).filter(t => t && t.id && t.track && t.track.lines).map(t => ({ ...t, track: trackOf(normalize(t.track)) }));
 let PLIST = readLS(PL_KEY, []).filter(x => x && SAVES.some(t => t.id === x.id)).map(x => ({ id: x.id, min: PL_MINS.includes(x.min) ? x.min : 3 }));
 let CUR = readLS('omni.cur', { id: null, sig: '' }); if (!SAVES.some(t => t.id === CUR.id)) CUR = { id: null, sig: '' };
-const PL = { on: false, i: 0, at: 0, timer: 0, saving: false, loop: safeLS.get('omni.pl.loop') === '1' };
+const PL = { on: false, i: 0, at: 0, timer: 0, saving: false, loop: true };
 const keepSaves = () => safeLS.set(SAVES_KEY, JSON.stringify(SAVES)), keepPl = () => safeLS.set(PL_KEY, JSON.stringify(PLIST)), keepCur = () => safeLS.set('omni.cur', JSON.stringify(CUR));
 const linesIn = t => LAYERS.reduce((a, l) => a + (t.lines[l.id] || []).length, 0);
 const isDirty = () => sigOf(C) !== CUR.sig;
@@ -3361,19 +3361,17 @@ async function startTrance(){
   try { o.requestFullscreen && o.requestFullscreen().catch(() => {}); } catch (e) {}
   let pi = 0; const ph = $('#trPhrase');
   TR.phraseT = setInterval(() => { if (!c.phrases.length) return; ph.textContent = c.phrases[pi++ % c.phrases.length]; ph.classList.remove('in'); void ph.offsetWidth; ph.classList.add('in'); }, 7000);
-  TR.tick = setInterval(() => { const s = Math.round((Date.now() - me.t0) / 1000); $('#trTime').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' / ' + c.minutes + ':00'; }, 1000);
+  TR.tick = setInterval(() => { const s = Math.round((Date.now() - me.t0) / 1000); $('#trTime').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' · loops until you wake'; }, 1000);
   OMNI.set({ session: c.minutes });
   OMNI.play().catch(() => {});
   for (const s of c.script.induction) { if (me.stop) return true; await speakQ(s); await wait(2200); }
   for (const s of c.script.deepener) { if (me.stop) return true; await speakQ(s, 0.8); await wait(3200); }
-  // through the session: one affirmation every ~45 s, in "you", until the track ends
+  // then one affirmation every ~45 s, in "you", looping until they wake up (Esc, space or the wake button)
   const all = [...c.lines.foundation, ...c.lines.current, ...c.lines.surface].filter(Boolean); let ai = 0;
-  const end = me.t0 + c.minutes * 60000;
-  while (!me.stop && Date.now() < end - 40000) {
+  while (!me.stop) {
     await wait(42000 + Math.random() * 8000); if (me.stop) return true;
     if (all.length) await speakQ(asYou(all[ai++ % all.length]), 0.82);
   }
-  if (!me.stop) await endTrance('done');
   return true;
 }
 async function endTrance(how){
