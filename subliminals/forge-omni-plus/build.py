@@ -41,6 +41,23 @@ visuals = f'''<!-- VISUALS: Forge's image programs, on a schedule -->
 nova = '<div class="fx">\n' + P('nova.html') + '\n</div>\n'
 js = P('head.js') + '\n' + P('visual-port.js') + '\n' + P('brain.js') + '\n' + P('tonight.js') + '\n' + P('sona.js') + '\n' + P('tail.js')
 
+# Loop until stopped (2026-12-02): Del wants playback to keep going until she presses stop or Esc.
+# A session length is now how long one loop runs before it starts again; the playlist always loops too.
+LOOP = [
+    ("if (C.session > 0 && secs >= C.session * 60) { stopSession(4); toast('Session finished.'); return; }",
+     "if (C.session > 0 && secs >= C.session * 60) { startedAt = performance.now(); emit('loop'); }"),
+    ("loop: safeLS.get('omni.pl.loop') === '1' };", "loop: true };"),
+    ("`<option value=\"${m}\">${m ? m + ' minute session' : 'No time limit'}</option>`",
+     "`<option value=\"${m}\">${m ? 'Loop every ' + m + ' minutes' : 'Loop, no timer'}</option>`"),
+    ("$('#perSesL').textContent = C.session ? 'in ' + C.session + ' minutes' : 'no time limit';",
+     "$('#perSesL').textContent = C.session ? 'each ' + C.session + ' minute loop' : 'loops until you stop';"),
+    ("$('#time').textContent = C.session > 0 ? C.session + ' min' : 'No limit';",
+     "$('#time').textContent = C.session > 0 ? C.session + ' min loop' : 'Loops until stopped';"),
+]
+for a, b in LOOP:
+    assert omni.count(a) == 1, a
+    omni = omni.replace(a, b)
+
 s = omni
 s = s.replace('<title>Subliminal Forge Omni</title>', '<title>Forge Omni Plus</title>', 1)
 btn = '<button type="button" data-view="map" aria-pressed="false">Map</button>'
