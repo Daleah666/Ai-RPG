@@ -160,9 +160,10 @@ novaStage.addEventListener('click', () => { if (nvMode === 'idle') setExpr(['gig
 chatwin.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggleChat(false); buddy.focus(); } });
 chatwin.querySelectorAll('[data-cw]').forEach(b => b.addEventListener('click', () => {
   chatwin.querySelectorAll('[data-cw]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  ['chat', 'notes', 'tonight', 'brain', 'setup'].forEach(v => { const el = $('#cw-' + v); if (el) el.hidden = v !== b.dataset.cw; });
+  ['chat', 'notes', 'tonight', 'vrchat', 'brain', 'setup'].forEach(v => { const el = $('#cw-' + v); if (el) el.hidden = v !== b.dataset.cw; });
   if (b.dataset.cw === 'brain') renderBrain();
   if (b.dataset.cw === 'tonight') renderTonight();
+  if (b.dataset.cw === 'vrchat') { renderVrc(); vrcRefresh(); }
   if (b.dataset.cw === 'notes') renderNotes();
   if (b.dataset.cw === 'setup') renderSetup();
 }));
@@ -256,7 +257,7 @@ async function sendChat(text){
     let reply;
     if (toolsOK) {
       const hands = await getHands();
-      const r = await sampler(input, { tools: [...CTOOLS, ...BTOOLS, ...TTOOLS, ...filesTools, ...hands], signal: cwCtl.signal, onText: ({ text }) => { if (!talked && text && text !== 'Thinking...') { talked = true; novaMode('talking'); } out.textContent = text; $('#cw-log').scrollTop = 1e9; } });
+      const r = await sampler(input, { tools: [...CTOOLS, ...BTOOLS, ...TTOOLS, ...VTOOLS, ...filesTools, ...hands], signal: cwCtl.signal, onText: ({ text }) => { if (!talked && text && text !== 'Thinking...') { talked = true; novaMode('talking'); } out.textContent = text; $('#cw-log').scrollTop = 1e9; } });
       reply = String(r.text || '').trim() || '(No words came back from my brain. Try again, or pick another brain under 🔌 on the Forge sheet.)';
     } else {
       const r = await sampler.json(input, { signal: cwCtl.signal, cache: false });
@@ -511,6 +512,6 @@ const aiReady = (async () => {
   $('#ai-avail').textContent = sampler ? (window.__omniHub ? 'Ready. Uses the brain Front Stage is set to.' : 'Ready. Uses your Claude account.') : 'AI is not available in this view.';
   renderBrain();
 })();
-brainBoot(); tonightBoot(); renderAdult(); sonaBoot();
-window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, sona: k => sonaSet(k === undefined ? '' : String(k || '')), puppy: on => sonaSet(on === false ? '' : 'pup') === 'pup', bunny: on => sonaSet(on === false ? '' : 'bunny') === 'bunny', ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
+brainBoot(); tonightBoot(); renderAdult(); sonaBoot(); vrcBoot();
+window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, sona: k => sonaSet(k === undefined ? '' : String(k || '')), puppy: on => sonaSet(on === false ? '' : 'pup') === 'pup', bunny: on => sonaSet(on === false ? '' : 'bunny') === 'bunny', vrchat: { on: v => v === undefined ? vrcOn : setVrc(!!v), linked: () => vrcUp, snap: o => vrcSnap(o || {}), open: () => { toggleChat(true); openVrcTab(); } }, ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
 })();

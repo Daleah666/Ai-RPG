@@ -2510,6 +2510,15 @@ html[data-sona="bunny"] #trance{background:radial-gradient(circle at 50% 45%,#2a
 @media (prefers-reduced-motion:reduce){.fx .nv-crit i{animation:none;display:none}}
 .fx .cw-retry{margin-top:8px}
 
+/* 📸 VRChat tab */
+.fx .vr-status{margin:0;padding:8px 12px;border-radius:12px;background:var(--well,#0E0C12);border:1px solid var(--line,#2E2737)}
+.fx .vr-status[data-up="1"]{border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:var(--ink,#fff)}
+.fx .vr-status[data-up="0"]{border-color:#c9a23a66}
+.fx .vr-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fx .vr-gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--line,#2E2737)}
+.fx #vr-tools,.fx #vr-start{display:grid;gap:10px}
+.fx #vr-tools[hidden],.fx #vr-start[hidden]{display:none}
+
 </style>
 <div class="fx">
 <button class="buddy" id="buddy" aria-label="Open assistant" aria-expanded="false">
@@ -2527,6 +2536,7 @@ html[data-sona="bunny"] #trance{background:radial-gradient(circle at 50% 45%,#2a
       <button class="tbtn" data-cw="chat" aria-label="Chat" data-tip="Chat" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 H17 V13.5 H8 L4.5 16.5 V13.5 H3 Z"/></svg></button>
       <button class="tbtn" data-cw="notes" aria-label="Saved for you" data-tip="Saved" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 H15 V17.5 L10 14 L5 17.5 Z"/></svg></button>
       <button class="tbtn" data-cw="tonight" aria-label="Tonight's sub" data-tip="Tonight" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 12.6 A6.5 6.5 0 1 1 8.2 3.4 A5.2 5.2 0 0 0 15.5 12.6 Z"/><path d="M14 3.5 L14.5 4.8 L15.8 5.3 L14.5 5.8 L14 7.1 L13.5 5.8 L12.2 5.3 L13.5 4.8 Z"/></svg></button>
+      <button class="tbtn" data-cw="vrchat" aria-label="VRChat photos" data-tip="VRChat" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 H6 L7.5 4.5 H12.5 L14 6.5 H17.5 V15.5 H2.5 Z"/><circle cx="10" cy="10.8" r="2.8"/></svg></button>
       <button class="tbtn" data-cw="brain" aria-label="What she knows" data-tip="Brain" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5 C5.6 3.5 4 5 4 7 C2.8 7.6 2.5 9.6 3.6 10.6 C2.9 12.4 4.2 14.4 6.2 14.3 C6.7 15.9 8.6 16.6 10 15.6 C11.4 16.6 13.3 15.9 13.8 14.3 C15.8 14.4 17.1 12.4 16.4 10.6 C17.5 9.6 17.2 7.6 16 7 C16 5 14.4 3.5 12 3.5 C11.2 3.5 10.5 3.8 10 4.3 C9.5 3.8 8.8 3.5 8 3.5 Z M10 4.3 V15.6"/></svg></button>
       <button class="tbtn" data-cw="setup" aria-label="Companion settings" data-tip="Settings" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5 V3.5 M8 12.5 V14.5 M1.5 8 H3.5 M12.5 8 H14.5 M3.4 3.4 L4.8 4.8 M11.2 11.2 L12.6 12.6 M3.4 12.6 L4.8 11.2 M11.2 4.8 L12.6 3.4"/></svg></button>
       <button class="tbtn" id="cw-close" aria-label="Close" data-tip="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13"/></svg></button>
@@ -2554,6 +2564,27 @@ html[data-sona="bunny"] #trance{background:radial-gradient(circle at 50% 45%,#2a
     <span class="hint">Play it for a few minutes to keep your 🔥 streak. Nights in a row give more XP.</span>
     <span class="label">Past nights</span>
     <div class="tlist" id="tn-hist"></div>
+  </div>
+  <div class="cw-body cw-pad" id="cw-vrchat" hidden>
+    <button class="switch" role="switch" id="vr-on" aria-checked="false" type="button"><span class="track"></span><span>📸 VRChat mode: Nova takes pictures in VRChat</span></button>
+    <p class="hint vr-status" id="vr-status"></p>
+    <div id="vr-start" hidden>
+      <span class="hint">On your PC, double-click <b>Start Nova VRChat.bat</b> in the <b>vrchat-bridge</b> folder, then come back here. In VRChat turn on OSC (Action menu › Options › OSC › Enabled).</span>
+      <div class="row"><a class="btn primary" href="novavrc://start" target="_top">▶ Turn on</a></div>
+      <span class="hint">The Turn on button works after you run “Add button link (optional).bat” once.</span>
+    </div>
+    <div id="vr-tools" hidden>
+      <div class="row"><button class="btn primary" id="vr-snap" type="button">📸 Snap</button><button class="btn" id="vr-selfie" type="button">🤳 Selfie</button><button class="btn" id="vr-timer" type="button">⏱️ Timer</button><button class="btn" id="vr-close" type="button">Close camera</button></div>
+      <span class="label">Photoshoot</span>
+      <div class="row"><label class="sr" for="vr-n">How many</label><input class="field" id="vr-n" type="number" min="1" max="50" value="10" style="width:70px"><span class="hint">every</span><label class="sr" for="vr-every">Seconds</label><input class="field" id="vr-every" type="number" min="3" max="120" value="8" style="width:70px"><span class="hint">s</span><label class="hint"><input type="checkbox" id="vr-shoot-selfie"> selfies</label><button class="btn" id="vr-shoot" type="button">🎞️ Photoshoot</button></div>
+      <span class="label">Chatbox</span>
+      <form class="row" id="vr-chatform"><label class="sr" for="vr-chat">Say in VRChat</label><input class="field" id="vr-chat" maxlength="144" placeholder="Pops up over your head in VRChat (everyone nearby sees it)" style="flex:1 1 160px;width:auto"><button class="btn" type="submit">Send</button></form>
+      <span class="label">Newest photos</span>
+      <div class="vr-gal" id="vr-gal"></div>
+      <div class="row"><button class="btn" id="vr-refresh" type="button">↻ Refresh</button><button class="btn" id="vr-tovis" type="button">✨ Use in my visuals</button></div>
+      <button class="switch" role="switch" id="vr-auto" aria-checked="false" type="button"><span class="track"></span><span>New shots go straight into the 📸 VRChat visual program</span></button>
+    </div>
+    <span class="hint">Off means off: no calls while it's off, and switching it off closes VRChat's camera and quits the link. The link also quits by itself after 15 minutes without this page. Your photos are only read, never moved or deleted.</span>
   </div>
   <div class="cw-body cw-pad" id="cw-brain" hidden>
     <p class="hint" id="br-sum"></p>
@@ -3601,6 +3632,131 @@ function sonaBoot(){
   renderSona();
 }
 
+/* ---------- 📸 VRChat: Nova takes pictures in VRChat ----------
+   Talks to Nova's VRChat link (vrchat-bridge/nova_vrchat.py on Del's PC, http://127.0.0.1:9070), which turns clicks into
+   VRChat OSC: camera in photo mode, selfie (look-at-me), zoom, capture, timed capture, a photoshoot, and the chatbox.
+   OFF by default and OFF means off: while the switch is off this page makes no calls at all, and turning it off tells the
+   link to close VRChat's camera and quit. The link also quits by itself after 15 idle minutes (tab closed, PC asleep).
+   localStorage omniplus.vrc = 'on' | anything else (off). New photos can go into a 📸 VRChat visual program. */
+const VRC_KEY = 'omniplus.vrc', VRC_URL = 'http://127.0.0.1:9070';
+let vrcOn = safeGet(VRC_KEY) === 'on', vrcUp = false, vrcInfo = null, vrcT = null, vrcShoot = null, vrcPhotos = [], vrcBusy = false, vrcSeen = 0;
+const vrcThumbs = {};
+async function vrc(path, body){
+  if (!vrcOn) throw new Error('VRChat mode is off. Turn it on in the 📸 tab first.');
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), body && path === '/snap' ? 20000 : 4000);
+  try {
+    const r = await fetch(VRC_URL + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal } : { signal: ctl.signal });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    return j;
+  } catch (e) {
+    if (e.name === 'AbortError' || e instanceof TypeError) { vrcUp = false; renderVrc(); throw new Error("Nova's VRChat link isn't running. Double-click “Start Nova VRChat.bat” (or press Turn on)."); }
+    throw e;
+  } finally { clearTimeout(t); }
+}
+// a heartbeat only while the switch is on and this page is visible; it keeps the link from timing out
+async function vrcPing(){
+  clearTimeout(vrcT); if (!vrcOn) return;
+  try { vrcInfo = await vrc('/status'); const was = vrcUp; vrcUp = true; if (!was) { renderVrc(); vrcRefresh(); } } catch (e) { vrcUp = false; }
+  renderVrc();
+  if (vrcOn && !document.hidden) vrcT = setTimeout(vrcPing, vrcUp ? 60000 : 5000);
+}
+document.addEventListener('visibilitychange', () => { if (vrcOn && !document.hidden) vrcPing(); });
+async function setVrc(on){
+  vrcOn = !!on; try { localStorage.setItem(VRC_KEY, vrcOn ? 'on' : 'off'); } catch (e) {}
+  if (vrcOn) { renderVrc(); vrcPing(); return true; }
+  clearTimeout(vrcT); vrcStopShoot();
+  // last call: close the camera and quit the link. After this, nothing of VRChat mode runs.
+  try { await fetch(VRC_URL + '/off', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch (e) {}
+  vrcUp = false; vrcInfo = null; renderVrc(); return false;
+}
+async function vrcRefresh(){
+  if (!vrcUp) return;
+  try {
+    const { photos } = await vrc('/photos?n=12'); vrcPhotos = photos || [];
+    await Promise.all(vrcPhotos.slice(0, 12).map(async p => { if (vrcThumbs[p.name]) return; try { const r = await fetch(VRC_URL + '/photo?name=' + encodeURIComponent(p.name)); if (r.ok) vrcThumbs[p.name] = URL.createObjectURL(await r.blob()); } catch (e) {} }));
+  } catch (e) {}
+  renderVrc();
+}
+async function vrcSnap(o = {}){
+  if (vrcBusy) return { error: 'Already taking one.' };
+  vrcBusy = true; renderVrc();
+  try {
+    const r = await vrc('/snap', { selfie: !!o.selfie, delay: !!o.delay, zoom: Number.isFinite(o.zoom) ? o.zoom : undefined });
+    if (r.photo) { if (typeof setExpr === 'function') setExpr(['giggle', 'wink', 'excited', 'kiss'][Math.floor(Math.random() * 4)]); await vrcRefresh(); if (vrcAuto()) await vrcToVisuals([r.photo]); }
+    return r;
+  } finally { vrcBusy = false; renderVrc(); }
+}
+function vrcStopShoot(){ if (vrcShoot) { clearTimeout(vrcShoot.t); vrcShoot = null; renderVrc(); } }
+function vrcStartShoot(n, every, selfie){
+  vrcStopShoot();
+  vrcShoot = { left: Math.max(1, Math.min(50, n | 0)), every: Math.max(3, Math.min(120, every)), selfie, t: null };
+  const step = async () => {
+    if (!vrcShoot || !vrcOn) return vrcStopShoot();
+    try { await vrcSnap({ selfie: vrcShoot.selfie }); } catch (e) { ptoast(e.message); return vrcStopShoot(); }
+    if (!vrcShoot) return; vrcShoot.left--; renderVrc();
+    if (vrcShoot.left <= 0) { vrcStopShoot(); ptoast('📸 Photoshoot done!'); return; }
+    vrcShoot.t = setTimeout(step, vrcShoot.every * 1000);
+  };
+  renderVrc(); step();
+}
+const vrcAuto = () => safeGet('omniplus.vrcAuto') === '1';
+// put VRChat photos into a "📸 VRChat" visual program (copied into the studio's own image store; the files on disk are never touched)
+async function vrcToVisuals(list){
+  let p = V.programs.find(x => x.vrc);
+  if (!p) { p = newProgram('📸 VRChat'); p.vrc = true; p.mode = 'cards'; p.every = 8; p.stay = 4; V.programs.push(p); }
+  const arr = [];
+  for (const ph of list) {
+    if ((vFiles[p.id] || []).some(x => x.path === ph.name)) continue;
+    try { const r = await fetch(VRC_URL + '/photo?name=' + encodeURIComponent(ph.name)); if (!r.ok) continue; const b = await r.blob(); arr.push({ file: new File([b], ph.name.split('/').pop(), { type: b.type || 'image/png' }), path: ph.name, folder: 'VRChat' }); } catch (e) {}
+  }
+  if (arr.length) {
+    vFiles[p.id] = (vFiles[p.id] || []).concat(arr); imgStore.put(p.id, arr);
+    const count = vFiles[p.id].filter(x => x.folder === 'VRChat').length, i = p.folders.findIndex(f => f.name === 'VRChat');
+    if (i >= 0) p.folders[i] = { name: 'VRChat', count }; else p.folders.push({ name: 'VRChat', count });
+    vsave(); renderVisual();
+  }
+  return { program: p.name, added: arr.length };
+}
+function renderVrc(){
+  const box = $('#cw-vrchat'); if (!box) return;
+  $('#vr-on').setAttribute('aria-checked', String(vrcOn));
+  const st = !vrcOn ? 'Off. Nothing runs, no calls go out.' : vrcUp ? `Linked 💖 Photos: ${vrcInfo && vrcInfo.photos || 'your VRChat folder'}${vrcInfo && !vrcInfo.photosFound ? ' (not there yet; it appears after your first photo)' : ''}` : 'Waiting for Nova\'s VRChat link… start it on your PC.';
+  $('#vr-status').textContent = st; $('#vr-status').dataset.up = vrcOn && vrcUp ? '1' : vrcOn ? '0' : '';
+  $('#vr-start').hidden = !vrcOn || vrcUp;
+  $('#vr-tools').hidden = !(vrcOn && vrcUp);
+  ['#vr-snap', '#vr-selfie', '#vr-timer'].forEach(s => { const b = $(s); if (b) b.disabled = vrcBusy; });
+  $('#vr-shoot').textContent = vrcShoot ? `■ Stop photoshoot (${vrcShoot.left} left)` : '🎞️ Photoshoot';
+  $('#vr-auto').setAttribute('aria-checked', String(vrcAuto()));
+  $('#vr-gal').innerHTML = vrcPhotos.length ? vrcPhotos.map(p => vrcThumbs[p.name] ? `<a href="${vrcThumbs[p.name]}" target="_blank" rel="noopener" title="${esc(p.name)}"><img src="${vrcThumbs[p.name]}" alt="VRChat photo ${esc(p.name)}"></a>` : '').join('') : '<span class="hint">Your newest VRChat photos show up here.</span>';
+}
+function wireVrc(){
+  if (!$('#cw-vrchat')) return;
+  $('#vr-on').addEventListener('click', async () => { const on = await setVrc(!vrcOn); ptoast(on ? '📸 VRChat mode on. Start Nova\'s VRChat link on your PC if it isn\'t running.' : '📸 VRChat mode off. The link closed the camera and quit.'); });
+  const go = o => vrcSnap(o).then(r => ptoast(r.photo ? '📸 Got it!' : (r.hint || r.error || 'Sent.'))).catch(e => ptoast(e.message));
+  $('#vr-snap').addEventListener('click', () => go({}));
+  $('#vr-selfie').addEventListener('click', () => go({ selfie: true }));
+  $('#vr-timer').addEventListener('click', () => go({ delay: true }));
+  $('#vr-shoot').addEventListener('click', () => { if (vrcShoot) return vrcStopShoot(); vrcStartShoot(Number($('#vr-n').value) || 10, Number($('#vr-every').value) || 8, $('#vr-shoot-selfie').checked); });
+  $('#vr-close').addEventListener('click', () => vrc('/camera', { mode: 'off' }).then(() => ptoast('Camera closed.')).catch(e => ptoast(e.message)));
+  $('#vr-refresh').addEventListener('click', () => vrcRefresh());
+  $('#vr-tovis').addEventListener('click', async () => { const r = await vrcToVisuals(vrcPhotos); ptoast(r.added ? `Added ${r.added} to the “${r.program}” visual program.` : 'Those are already in your visuals.'); });
+  $('#vr-auto').addEventListener('click', () => { try { localStorage.setItem('omniplus.vrcAuto', vrcAuto() ? '0' : '1'); } catch (e) {} renderVrc(); });
+  $('#vr-chatform').addEventListener('submit', e => { e.preventDefault(); const t = $('#vr-chat').value.trim(); if (!t) return; vrc('/chat', { text: t }).then(() => { $('#vr-chat').value = ''; ptoast('Sent to your VRChat chatbox.'); }).catch(er => ptoast(er.message)); });
+}
+const VTOOLS = [
+  { name: 'vrchat_photo', description: "Take a picture in VRChat with the person's in-game camera (needs 📸 VRChat mode on and Nova's VRChat link running). selfie=true points the camera at them (look-at-me); delay=true is the timed shot; zoom is 20-150 (45 normal).",
+    inputSchema: { type: 'object', properties: { selfie: { type: 'boolean' }, delay: { type: 'boolean' }, zoom: { type: 'number' } } },
+    execute: async i => { const r = await vrcSnap({ selfie: !!i.selfie, delay: !!i.delay, zoom: Number.isFinite(i.zoom) ? i.zoom : undefined }); return r.photo ? { took: r.photo.name } : (r.hint || r.error || 'Sent.'); } },
+  { name: 'vrchat_photoshoot', description: 'Run a VRChat photoshoot: count photos, one every N seconds (3-120). stop=true ends one that is running.',
+    inputSchema: { type: 'object', properties: { count: { type: 'number' }, every: { type: 'number' }, selfie: { type: 'boolean' }, stop: { type: 'boolean' } } },
+    execute: i => { if (i.stop) { vrcStopShoot(); return 'Stopped.'; } if (!vrcOn || !vrcUp) return 'VRChat mode is off or the link is not running.'; vrcStartShoot(i.count || 10, i.every || 8, !!i.selfie); return 'Photoshoot started.'; } },
+  { name: 'vrchat_photos_to_visuals', description: 'Copy their newest VRChat photos into the “📸 VRChat” visual program so they flash in their subliminal visuals.',
+    execute: async () => { await vrcRefresh(); return vrcToVisuals(vrcPhotos); } }
+];
+function openVrcTab(){ const b = document.querySelector('[data-cw="vrchat"]'); if (b) b.click(); }
+function vrcBoot(){ wireVrc(); renderVrc(); if (vrcOn) vrcPing(); }
+
 
 /* ---------- the visuals AI: editable instructions + Make AI do it ---------- */
 const AI_DEFAULT = `You are the AI inside Subliminal Forge Omni, a personal subliminal audio and visual tool. You set up one visual program for the person.
@@ -3763,9 +3919,10 @@ novaStage.addEventListener('click', () => { if (nvMode === 'idle') setExpr(['gig
 chatwin.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); toggleChat(false); buddy.focus(); } });
 chatwin.querySelectorAll('[data-cw]').forEach(b => b.addEventListener('click', () => {
   chatwin.querySelectorAll('[data-cw]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  ['chat', 'notes', 'tonight', 'brain', 'setup'].forEach(v => { const el = $('#cw-' + v); if (el) el.hidden = v !== b.dataset.cw; });
+  ['chat', 'notes', 'tonight', 'vrchat', 'brain', 'setup'].forEach(v => { const el = $('#cw-' + v); if (el) el.hidden = v !== b.dataset.cw; });
   if (b.dataset.cw === 'brain') renderBrain();
   if (b.dataset.cw === 'tonight') renderTonight();
+  if (b.dataset.cw === 'vrchat') { renderVrc(); vrcRefresh(); }
   if (b.dataset.cw === 'notes') renderNotes();
   if (b.dataset.cw === 'setup') renderSetup();
 }));
@@ -3859,7 +4016,7 @@ async function sendChat(text){
     let reply;
     if (toolsOK) {
       const hands = await getHands();
-      const r = await sampler(input, { tools: [...CTOOLS, ...BTOOLS, ...TTOOLS, ...filesTools, ...hands], signal: cwCtl.signal, onText: ({ text }) => { if (!talked && text && text !== 'Thinking...') { talked = true; novaMode('talking'); } out.textContent = text; $('#cw-log').scrollTop = 1e9; } });
+      const r = await sampler(input, { tools: [...CTOOLS, ...BTOOLS, ...TTOOLS, ...VTOOLS, ...filesTools, ...hands], signal: cwCtl.signal, onText: ({ text }) => { if (!talked && text && text !== 'Thinking...') { talked = true; novaMode('talking'); } out.textContent = text; $('#cw-log').scrollTop = 1e9; } });
       reply = String(r.text || '').trim() || '(No words came back from my brain. Try again, or pick another brain under 🔌 on the Forge sheet.)';
     } else {
       const r = await sampler.json(input, { signal: cwCtl.signal, cache: false });
@@ -4114,8 +4271,8 @@ const aiReady = (async () => {
   $('#ai-avail').textContent = sampler ? (window.__omniHub ? 'Ready. Uses the brain Front Stage is set to.' : 'Ready. Uses your Claude account.') : 'AI is not available in this view.';
   renderBrain();
 })();
-brainBoot(); tonightBoot(); renderAdult(); sonaBoot();
-window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, sona: k => sonaSet(k === undefined ? '' : String(k || '')), puppy: on => sonaSet(on === false ? '' : 'pup') === 'pup', bunny: on => sonaSet(on === false ? '' : 'bunny') === 'bunny', ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
+brainBoot(); tonightBoot(); renderAdult(); sonaBoot(); vrcBoot();
+window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, sona: k => sonaSet(k === undefined ? '' : String(k || '')), puppy: on => sonaSet(on === false ? '' : 'pup') === 'pup', bunny: on => sonaSet(on === false ? '' : 'bunny') === 'bunny', vrchat: { on: v => v === undefined ? vrcOn : setVrc(!!v), linked: () => vrcUp, snap: o => vrcSnap(o || {}), open: () => { toggleChat(true); openVrcTab(); } }, ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
 })();
 
 </script>
