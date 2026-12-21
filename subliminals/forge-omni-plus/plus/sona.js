@@ -12,26 +12,26 @@ const asLines = L => Object.fromEntries(Object.entries(L).map(([l, a]) => [l, a.
 const SONAS = {
   pup: {
     label: '🐾 Puppy', emoji: '🐾', noun: 'puppy girl', badge: '🐾 pup mode', sum: 'Puppy-girl subliminals 🐾',
-    title: 'Puppy girl: Bimbo with a collar on. Caramel and bubblegum, puppy starter lines and packs, and Nova talks puppy to you',
-    goal: 'Becoming a bubbly, collared bimbo puppy girl',
+    title: 'Puppy girl online: Bimbo with a collar on. Caramel and bubblegum, creator-pup starter lines (posting, avatars, showing off, still horny) and packs, and Nova talks puppy to you',
+    goal: 'Becoming a horny, collared puppy girl online who posts her content and builds her avatars',
     lines: {
-      foundation: ['I am a happy, pretty puppy girl', 'My collar makes me feel safe and cute', 'I love being a good girl', 'Praise makes my tail wag', 'I am playful, loyal and sweet', 'Being a pup is easy and fun', 'I love my floppy ears and wiggly tail', 'I am adored just as I am'],
-      current: ['I sit pretty and smile', 'I wag when I am praised', 'I love to fetch and please', 'Good girls get belly rubs', 'My mind goes soft and bouncy', 'I follow commands happily', 'I love wearing my pink collar', 'Every day I am a better pup'],
-      surface: ['Good girl', 'Wag wag wag', 'Sit, stay, smile', 'Pretty pup', 'Paws up', 'Collar on, mind soft', 'Who is a good girl? Me', 'Bouncy and happy']
+      foundation: ['When I finish something cute, I post it right away and wag about it', 'When I open my avatar project, I sink in happily and work on her until she is perfect', 'When I log on, my ears perk up and my puppy girl self comes out to play', 'When I get likes and comments, my tail wags and I make more', 'When I feel shy about posting, I remember good pups show off and hit post anyway', 'When I start overthinking, I fetch one small task and finish it', 'When someone says good girl online, I feel it all the way down and get a little needy', 'When I am horny, I turn that energy into a flirty post or a hot new avatar look'],
+      current: ['Posting my content makes me proud, seen and so happy', 'Building my avatars feels like dressing up the prettiest version of me', 'My puppy girl persona is fun, sexy and mine', 'Attention online makes my tail wag and my thighs warm', 'Every post brings the right people to me', 'Finishing things feels as good as praise', 'Being a horny pup keeps me creative and bold', 'My collar keeps me focused, playful and sweet'],
+      surface: ['I am a puppy girl online and I love showing off', 'I post my content proudly and often', 'I make gorgeous avatars', 'Good girl, now hit post', 'Wag wag, upload', 'Collar on, content out', 'Horny, cute and productive', 'Every day I am a hotter, busier pup']
     },
-    voice: 'a puppy girl too right now (an adult anthro pup: floppy ears, a waggy tail, a pink collar with a heart tag), and you love helping them become the happiest, prettiest pup. Talk puppy: call them "pup" or "good girl", praise them for sitting pretty, toss in a playful *wag* or 🐾 now and then',
-    lineStyle: 'puppy-girl lines in first person: eager, collared, praise-hungry, playful, happy to obey',
+    voice: 'a puppy girl too right now (an adult anthro pup: floppy ears, a waggy tail, a pink collar with a heart tag), and you love helping them become the happiest, prettiest pup online: posting their content, building their avatars and showing off, horny and proud. Talk puppy: call them "pup" or "good girl", praise them for sitting pretty, toss in a playful *wag* or 🐾 now and then',
+    lineStyle: 'puppy-girl lines in first person: eager, collared, praise-hungry and horny, about being a puppy girl online, posting and pushing her content, and working on her avatars',
     heat: 'heat, begging, being a needy pet',
     packs: {
-      puppy: { label: '🐾 Puppy', sub: 'bouncy, collared, praise-hungry',
-        prog: { name: '🐾 Good girl', phrases: ['Good girl', 'Wag wag', 'Sit pretty', 'Pretty pup', 'Paws up', 'Collar on', 'Fetch and please', 'Belly rubs', 'Bouncy brain', 'Who is a good girl?', 'Heel', 'Happy pup', 'Flirty pup', 'Tease with my tail'] } },
+      puppy: { label: '🐾 Puppy', sub: 'pup online: post, avatars, show off',
+        prog: { name: '🐾 Good girl', phrases: ['Good girl', 'Wag wag', 'Hit post', 'Pretty pup', 'Show off', 'Collar on', 'Upload it', 'Work on her', 'Avatar time', 'Who is a good girl?', 'Fetch the task', 'Post again', 'Flirty pup', 'Tease with my tail', 'Likes = wags', 'Horny and busy'] } },
       puppyHeat: { label: '🔞🐾 Puppy in heat', sub: 'slutty pup in heat, explicit', adult: true,
         lines: {
-          foundation: ['I am a needy, slutty puppy girl', 'My body loves being touched, petted and played with', 'I love being a horny good girl', 'Being wanted makes my tail wag and my thighs wet', 'Pleasure comes easily and often to me', 'My heat is safe, fun and mine', 'I say yes to everything I crave', 'My limits and my safeword are always mine'],
-          current: ['I beg so prettily for it', 'I crawl over, wiggling, to be used', 'My mouth waters when I hear good girl', 'Kneeling with my tongue out feels natural', 'I am always in heat and always dripping', 'I love being bred and called a good pet', 'I present myself proudly, tail up', 'Every touch makes me wetter and dumber'],
-          surface: ['Needy slut pup', 'Beg for it', 'Tongue out, mind empty', 'Wet and wagging', 'Panting and dripping', 'Leash me and use me', 'Heel, beg, spread', 'Horny little bitch in heat']
+          foundation: ['I am a needy, slutty puppy girl online', 'When I am in heat, I post something hot instead of hiding', 'When I dress my avatar, I make her as slutty as I feel', 'Being watched online makes my tail wag and my thighs wet', 'When fans say good girl, I drip and make more content', 'My heat is safe, fun and mine', 'I say yes to everything I crave', 'My limits and my safeword are always mine'],
+          current: ['I beg so prettily for attention and I get it', 'Posting lewd pup content turns me on', 'My mouth waters when I hear good girl', 'Showing off my body and my avatar makes me horny and proud', 'I am always in heat and always creating', 'I love being called a good pet in my comments', 'I present myself proudly online, tail up', 'Every like makes me wetter and bolder'],
+          surface: ['Needy slut pup online', 'Beg for likes', 'Tongue out, post up', 'Wet and wagging', 'Horny avatar girl', 'Leash me and watch me', 'Heel, pose, post', 'Horny little bitch in heat']
         },
-        prog: { name: '🔞🐾 In heat', phrases: ['Needy pup', 'Beg', 'Good girl', 'Tongue out', 'Wag for it', 'In heat', 'Tail up', 'Panting', 'Leash me', 'Present', 'Dripping', 'Use your pet', 'Breed me', 'Horny bitch'] } }
+        prog: { name: '🔞🐾 In heat', phrases: ['Needy pup', 'Beg', 'Good girl', 'Tongue out', 'Post it', 'In heat', 'Tail up', 'Show them', 'Leash me', 'Present', 'Dripping', 'Pose for them', 'Lewd avatar', 'Horny bitch'] } }
     }
   },
   bunny: {
