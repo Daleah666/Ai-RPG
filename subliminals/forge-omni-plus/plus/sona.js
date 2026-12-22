@@ -15,16 +15,16 @@ const SONAS = {
     title: 'Puppy girl online: Bimbo with a collar on. Caramel and bubblegum, creator-pup starter lines (posting, avatars, showing off, still horny) and packs, and Nova talks puppy to you',
     goal: 'Becoming a horny, collared puppy girl online who posts her content and builds her avatars',
     lines: {
-      foundation: ['When I finish something cute, I post it right away and wag about it', 'When I open my avatar project, I sink in happily and work on her until she is perfect', 'When I log on, my ears perk up and my puppy girl self comes out to play', 'When I get likes and comments, my tail wags and I make more', 'When I feel shy about posting, I remember good pups show off and hit post anyway', 'When I start overthinking, I fetch one small task and finish it', 'When someone says good girl online, I feel it all the way down and get a little needy', 'When I am horny, I turn that energy into a flirty post or a hot new avatar look'],
-      current: ['Posting my content makes me proud, seen and so happy', 'Building my avatars feels like dressing up the prettiest version of me', 'My puppy girl persona is fun, sexy and mine', 'Attention online makes my tail wag and my thighs warm', 'Every post brings the right people to me', 'Finishing things feels as good as praise', 'Being a horny pup keeps me creative and bold', 'My collar keeps me focused, playful and sweet'],
-      surface: ['I am a puppy girl online and I love showing off', 'I post my content proudly and often', 'I make gorgeous avatars', 'Good girl, now hit post', 'Wag wag, upload', 'Collar on, content out', 'Horny, cute and productive', 'Every day I am a hotter, busier pup']
+      foundation: ['When I finish something cute, I post it right away and wag about it', 'When I open my avatar project, I sink in happily and work on her until she is perfect', 'When I log on, my ears perk up and my puppy girl self comes out to play', 'When I get likes and comments, my tail wags and I make more', 'When I feel shy about posting, I remember good pups show off and hit post anyway', 'When I start overthinking, I fetch one small task and finish it', 'When someone says good girl online, I feel it all the way down and get a little needy', 'When I am horny, I turn that energy into a flirty post or a hot new avatar look', 'When I put on my headset, I hop into VRChat and show off my pup avatar', 'When I get a VRChat invite, I say yes and go have fun', 'When I set a goal, I chase it like a happy pup until I win'],
+      current: ['Posting my content makes me proud, seen and so happy', 'Building my avatars feels like dressing up the prettiest version of me', 'My puppy girl persona is fun, sexy and mine', 'Attention online makes my tail wag and my thighs warm', 'Every post brings the right people to me', 'Finishing things feels as good as praise', 'Being a horny pup keeps me creative and bold', 'My collar keeps me focused, playful and sweet', 'Going on VRChat makes me feel social, cute and confident', 'People in VRChat love meeting my pup avatar', 'I want to succeed and I am succeeding', 'Every win, big or small, makes my tail wag'],
+      surface: ['I am a puppy girl online and I love showing off', 'I post my content proudly and often', 'I make gorgeous avatars', 'Good girl, now hit post', 'Wag wag, upload', 'Collar on, content out', 'Horny, cute and productive', 'Every day I am a hotter, busier pup', 'I am a confident pup in VRChat', 'I am successful, seen and loved', 'I win at what I try', 'Good girls succeed']
     },
     voice: 'a puppy girl too right now (an adult anthro pup: floppy ears, a waggy tail, a pink collar with a heart tag), and you love helping them become the happiest, prettiest pup online: posting their content, building their avatars and showing off, horny and proud. Talk puppy: call them "pup" or "good girl", praise them for sitting pretty, toss in a playful *wag* or 🐾 now and then',
     lineStyle: 'puppy-girl lines in first person: eager, collared, praise-hungry and horny, about being a puppy girl online, posting and pushing her content, and working on her avatars',
     heat: 'heat, begging, being a needy pet',
     packs: {
       puppy: { label: '🐾 Puppy', sub: 'pup online: post, avatars, show off',
-        prog: { name: '🐾 Good girl', phrases: ['Good girl', 'Wag wag', 'Hit post', 'Pretty pup', 'Show off', 'Collar on', 'Upload it', 'Work on her', 'Avatar time', 'Who is a good girl?', 'Fetch the task', 'Post again', 'Flirty pup', 'Tease with my tail', 'Likes = wags', 'Horny and busy'] } },
+        prog: { name: '🐾 Good girl', phrases: ['Good girl', 'Wag wag', 'Hit post', 'Pretty pup', 'Show off', 'Collar on', 'Upload it', 'Work on her', 'Avatar time', 'Who is a good girl?', 'Fetch the task', 'Post again', 'Flirty pup', 'Tease with my tail', 'Likes = wags', 'Horny and busy', 'Go on VRChat', 'Show them your avatar', 'You will succeed', 'Winning pup'] } },
       puppyHeat: { label: '🔞🐾 Puppy in heat', sub: 'slutty pup in heat, explicit', adult: true,
         lines: {
           foundation: ['I am a needy, slutty puppy girl online', 'When I am in heat, I post something hot instead of hiding', 'When I dress my avatar, I make her as slutty as I feel', 'Being watched online makes my tail wag and my thighs wet', 'When fans say good girl, I drip and make more content', 'My heat is safe, fun and mine', 'I say yes to everything I crave', 'My limits and my safeword are always mine'],
@@ -157,7 +157,7 @@ function sonaBoot(){
    puppy girl online (posting her content, working on her avatars) and stay horny. Runs once per tune version on whatever
    is loaded right now, whatever look she's on: her own lines stay, the creator-pup lines join each layer, and every
    visuals program with its own phrases gets the creator-pup phrases too. ---------- */
-const TUNE_KEY = 'omniplus.tune', TUNE_NOW = 'creatorPup1';
+const TUNE_KEY = 'omniplus.tune', TUNE_NOW = 'creatorPup2';
 function creatorPupTune(force){
   if (!force && safeGet(TUNE_KEY) === TUNE_NOW) return false;
   const pup = SONAS.pup, heat = pup.packs.puppyHeat;
@@ -181,6 +181,6 @@ function creatorPupTune(force){
     vsave(); if (typeof renderVisual === 'function') renderVisual();
   } catch (e) {}
   try { localStorage.setItem(TUNE_KEY, TUNE_NOW); } catch (e) {}
-  ptoast('🐾📲 Your background subs now carry the puppy girl online lines: post it, build your avatars, stay horny. Your own lines stayed.');
+  ptoast('🐾📲 Your background subs now carry the puppy girl online lines: post it, build your avatars, go on VRChat, succeed, stay horny. Your own lines stayed.');
   return true;
 }
