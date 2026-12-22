@@ -3629,6 +3629,37 @@ function sonaBoot(){
     [nI, lI, kI].forEach(el => el.addEventListener('change', save)); }
   renderSona();
 }
+/* ---------- 🐾📲 Creator-pup tune (Dec 2026): Del asked for the subliminals already playing in the background to lean
+   puppy girl online (posting her content, working on her avatars) and stay horny. Runs once per tune version on whatever
+   is loaded right now, whatever look she's on: her own lines stay, the creator-pup lines join each layer, and every
+   visuals program with its own phrases gets the creator-pup phrases too. ---------- */
+const TUNE_KEY = 'omniplus.tune', TUNE_NOW = 'creatorPup1';
+function creatorPupTune(force){
+  if (!force && safeGet(TUNE_KEY) === TUNE_NOW) return false;
+  const pup = SONAS.pup, heat = pup.packs.puppyHeat;
+  const addL = adultOn() ? { foundation: [...pup.lines.foundation, ...heat.lines.foundation], current: [...pup.lines.current, ...heat.lines.current], surface: [...pup.lines.surface, ...heat.lines.surface] } : pup.lines;
+  const addP = [...pup.packs.puppy.prog.phrases, ...(adultOn() ? heat.prog.phrases : [])];
+  try {
+    const cur = (OMNI.get() || {}).lines || {}, out = {};
+    for (const l of ['foundation', 'current', 'surface']) {
+      const have = (cur[l] || []).map(x => typeof x === 'string' ? { t: x, f: '' } : x).filter(x => x && x.t);
+      const seen = new Set(have.map(x => x.t));
+      out[l] = [...have, ...(addL[l] || []).filter(t => !seen.has(t)).map(t => ({ t, f: '' }))];
+    }
+    OMNI.set({ lines: out });
+  } catch (e) { return false; }
+  try {
+    for (const p of V.programs || []) {
+      if (p.captions !== 'own') continue;
+      const have = String(p.phrases || '').split('\n').map(s => s.trim()).filter(Boolean), seen = new Set(have);
+      p.phrases = [...have, ...addP.filter(x => !seen.has(x))].join('\n');
+    }
+    vsave(); if (typeof renderVisual === 'function') renderVisual();
+  } catch (e) {}
+  try { localStorage.setItem(TUNE_KEY, TUNE_NOW); } catch (e) {}
+  ptoast('🐾📲 Your background subs now carry the puppy girl online lines: post it, build your avatars, stay horny. Your own lines stayed.');
+  return true;
+}
 
 /* ---------- 📸 VRChat: Nova takes pictures in VRChat ----------
    Talks to Nova's VRChat link (vrchat-bridge/nova_vrchat.py on Del's PC, http://127.0.0.1:9070), which turns clicks into
@@ -4269,7 +4300,7 @@ const aiReady = (async () => {
   $('#ai-avail').textContent = sampler ? (window.__omniHub ? 'Ready. Uses the brain Front Stage is set to.' : 'Ready. Uses your Claude account.') : 'AI is not available in this view.';
   renderBrain();
 })();
-brainBoot(); tonightBoot(); renderAdult(); sonaBoot(); vrcBoot();
+brainBoot(); tonightBoot(); renderAdult(); sonaBoot(); vrcBoot(); creatorPupTune();
 window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, sona: k => sonaSet(k === undefined ? '' : String(k || '')), puppy: on => sonaSet(on === false ? '' : 'pup') === 'pup', bunny: on => sonaSet(on === false ? '' : 'bunny') === 'bunny', vrchat: { on: v => v === undefined ? vrcOn : setVrc(!!v), linked: () => vrcUp, snap: o => vrcSnap(o || {}), open: () => { toggleChat(true); openVrcTab(); } }, ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
 })();
 
