@@ -12,26 +12,26 @@ const asLines = L => Object.fromEntries(Object.entries(L).map(([l, a]) => [l, a.
 const SONAS = {
   pup: {
     label: '🐾 Puppy', emoji: '🐾', noun: 'puppy girl', badge: '🐾 pup mode', sum: 'Puppy-girl subliminals 🐾',
-    title: 'Puppy girl: Bimbo with a collar on. Caramel and bubblegum, puppy starter lines and packs, and Nova talks puppy to you',
-    goal: 'Becoming a bubbly, collared bimbo puppy girl',
+    title: 'Puppy girl online: Bimbo with a collar on. Caramel and bubblegum, creator-pup starter lines (posting, avatars, showing off, still horny) and packs, and Nova talks puppy to you',
+    goal: 'Becoming a horny, collared puppy girl online who posts her content and builds her avatars',
     lines: {
-      foundation: ['I am a happy, pretty puppy girl', 'My collar makes me feel safe and cute', 'I love being a good girl', 'Praise makes my tail wag', 'I am playful, loyal and sweet', 'Being a pup is easy and fun', 'I love my floppy ears and wiggly tail', 'I am adored just as I am'],
-      current: ['I sit pretty and smile', 'I wag when I am praised', 'I love to fetch and please', 'Good girls get belly rubs', 'My mind goes soft and bouncy', 'I follow commands happily', 'I love wearing my pink collar', 'Every day I am a better pup'],
-      surface: ['Good girl', 'Wag wag wag', 'Sit, stay, smile', 'Pretty pup', 'Paws up', 'Collar on, mind soft', 'Who is a good girl? Me', 'Bouncy and happy']
+      foundation: ['When I finish something cute, I post it right away and wag about it', 'When I open my avatar project, I sink in happily and work on her until she is perfect', 'When I log on, my ears perk up and my puppy girl self comes out to play', 'When I get likes and comments, my tail wags and I make more', 'When I feel shy about posting, I remember good pups show off and hit post anyway', 'When I start overthinking, I fetch one small task and finish it', 'When someone says good girl online, I feel it all the way down and get a little needy', 'When I am horny, I turn that energy into a flirty post or a hot new avatar look', 'When I put on my headset, I hop into VRChat and show off my pup avatar', 'When I get a VRChat invite, I say yes and go have fun', 'When I set a goal, I chase it like a happy pup until I win', 'When I am in VRChat, I film, snap and stream content of my bimbo pup avatar', 'When I log into VRChat, I flirt, giggle and act like the horny bimbo I am'],
+      current: ['Posting my content makes me proud, seen and so happy', 'Building my avatars feels like dressing up the prettiest version of me', 'My puppy girl persona is fun, sexy and mine', 'Attention online makes my tail wag and my thighs warm', 'Every post brings the right people to me', 'Finishing things feels as good as praise', 'Being a horny pup keeps me creative and bold', 'My collar keeps me focused, playful and sweet', 'Going on VRChat makes me feel social, cute and confident', 'People in VRChat love meeting my pup avatar', 'I want to succeed and I am succeeding', 'Every win, big or small, makes my tail wag', 'Making content in VRChat is fun, easy and so hot', 'Being a bimbo in VRChat turns me on and draws people in'],
+      surface: ['I am a puppy girl online and I love showing off', 'I post my content proudly and often', 'I make gorgeous avatars', 'Good girl, now hit post', 'Wag wag, upload', 'Collar on, content out', 'Horny, cute and productive', 'Every day I am a hotter, busier pup', 'I am a confident pup in VRChat', 'I am successful, seen and loved', 'I win at what I try', 'Good girls succeed', 'I make content in VRChat every day', 'Horny bimbo pup in VRChat']
     },
-    voice: 'a puppy girl too right now (an adult anthro pup: floppy ears, a waggy tail, a pink collar with a heart tag), and you love helping them become the happiest, prettiest pup. Talk puppy: call them "pup" or "good girl", praise them for sitting pretty, toss in a playful *wag* or 🐾 now and then',
-    lineStyle: 'puppy-girl lines in first person: eager, collared, praise-hungry, playful, happy to obey',
+    voice: 'a puppy girl too right now (an adult anthro pup: floppy ears, a waggy tail, a pink collar with a heart tag), and you love helping them become the happiest, prettiest pup online: posting their content, building their avatars and showing off, horny and proud. Talk puppy: call them "pup" or "good girl", praise them for sitting pretty, toss in a playful *wag* or 🐾 now and then',
+    lineStyle: 'puppy-girl lines in first person: eager, collared, praise-hungry and horny, about being a puppy girl online, posting and pushing her content, and working on her avatars',
     heat: 'heat, begging, being a needy pet',
     packs: {
-      puppy: { label: '🐾 Puppy', sub: 'bouncy, collared, praise-hungry',
-        prog: { name: '🐾 Good girl', phrases: ['Good girl', 'Wag wag', 'Sit pretty', 'Pretty pup', 'Paws up', 'Collar on', 'Fetch and please', 'Belly rubs', 'Bouncy brain', 'Who is a good girl?', 'Heel', 'Happy pup', 'Flirty pup', 'Tease with my tail'] } },
+      puppy: { label: '🐾 Puppy', sub: 'pup online: post, avatars, show off',
+        prog: { name: '🐾 Good girl', phrases: ['Good girl', 'Wag wag', 'Hit post', 'Pretty pup', 'Show off', 'Collar on', 'Upload it', 'Work on her', 'Avatar time', 'Who is a good girl?', 'Fetch the task', 'Post again', 'Flirty pup', 'Tease with my tail', 'Likes = wags', 'Horny and busy', 'Go on VRChat', 'Show them your avatar', 'You will succeed', 'Winning pup', 'Film it in VRChat', 'Bimbo in VR', 'Horny in VRChat'] } },
       puppyHeat: { label: '🔞🐾 Puppy in heat', sub: 'slutty pup in heat, explicit', adult: true,
         lines: {
-          foundation: ['I am a needy, slutty puppy girl', 'My body loves being touched, petted and played with', 'I love being a horny good girl', 'Being wanted makes my tail wag and my thighs wet', 'Pleasure comes easily and often to me', 'My heat is safe, fun and mine', 'I say yes to everything I crave', 'My limits and my safeword are always mine'],
-          current: ['I beg so prettily for it', 'I crawl over, wiggling, to be used', 'My mouth waters when I hear good girl', 'Kneeling with my tongue out feels natural', 'I am always in heat and always dripping', 'I love being bred and called a good pet', 'I present myself proudly, tail up', 'Every touch makes me wetter and dumber'],
-          surface: ['Needy slut pup', 'Beg for it', 'Tongue out, mind empty', 'Wet and wagging', 'Panting and dripping', 'Leash me and use me', 'Heel, beg, spread', 'Horny little bitch in heat']
+          foundation: ['I am a needy, slutty puppy girl online', 'When I am in heat, I post something hot instead of hiding', 'When I dress my avatar, I make her as slutty as I feel', 'Being watched online makes my tail wag and my thighs wet', 'When fans say good girl, I drip and make more content', 'My heat is safe, fun and mine', 'I say yes to everything I crave', 'My limits and my safeword are always mine'],
+          current: ['I beg so prettily for attention and I get it', 'Posting lewd pup content turns me on', 'My mouth waters when I hear good girl', 'Showing off my body and my avatar makes me horny and proud', 'I am always in heat and always creating', 'I love being called a good pet in my comments', 'I present myself proudly online, tail up', 'Every like makes me wetter and bolder'],
+          surface: ['Needy slut pup online', 'Beg for likes', 'Tongue out, post up', 'Wet and wagging', 'Horny avatar girl', 'Leash me and watch me', 'Heel, pose, post', 'Horny little bitch in heat']
         },
-        prog: { name: '🔞🐾 In heat', phrases: ['Needy pup', 'Beg', 'Good girl', 'Tongue out', 'Wag for it', 'In heat', 'Tail up', 'Panting', 'Leash me', 'Present', 'Dripping', 'Use your pet', 'Breed me', 'Horny bitch'] } }
+        prog: { name: '🔞🐾 In heat', phrases: ['Needy pup', 'Beg', 'Good girl', 'Tongue out', 'Post it', 'In heat', 'Tail up', 'Show them', 'Leash me', 'Present', 'Dripping', 'Pose for them', 'Lewd avatar', 'Horny bitch'] } }
     }
   },
   bunny: {
@@ -153,3 +153,78 @@ function sonaBoot(){
     [nI, lI, kI].forEach(el => el.addEventListener('change', save)); }
   renderSona();
 }
+/* ---------- 🐾📲 Creator-pup tune (Dec 2026): Del asked for the subliminals already playing in the background to lean
+   puppy girl online (posting her content, working on her avatars) and stay horny. Runs once per tune version on whatever
+   is loaded right now, whatever look she's on: her own lines stay, the creator-pup lines join each layer, and every
+   visuals program with its own phrases gets the creator-pup phrases too. ---------- */
+const TUNE_KEY = 'omniplus.tune', TUNE_NOW = 'creatorPup4';
+function creatorPupTune(force){
+  if (!force && safeGet(TUNE_KEY) === TUNE_NOW) return false;
+  const pup = SONAS.pup, heat = pup.packs.puppyHeat;
+  // newest focus first (VRChat, content there, succeeding, horny bimbo), then the heat lines, then the first creator-pup set
+  const addL = {}; for (const l of ['foundation', 'current', 'surface']) addL[l] = [...pup.lines[l].slice(8), ...(adultOn() ? heat.lines[l] : []), ...pup.lines[l].slice(0, 8)];
+  const addP = [...pup.packs.puppy.prog.phrases, ...(adultOn() ? heat.prog.phrases : [])];
+  if (!mergeLive(addL, addP)) return false;
+  try { localStorage.setItem(TUNE_KEY, TUNE_NOW); } catch (e) {}
+  ptoast('🐾📲 Your background subs now carry the puppy girl online lines: post it, build your avatars, go on VRChat, make content there, succeed, stay a horny bimbo. ' + (mergeLive.last && mergeLive.last.bumped ? `A track holds 50 lines, so ${mergeLive.last.bumped} older line${mergeLive.last.bumped === 1 ? ' is' : 's are'} set aside, not deleted.` : 'Your own lines stayed.'));
+  return true;
+}
+// adds lines to each layer (within Omni's 50-line track) and phrases to every own-phrase visuals program. Changing lines while a session
+// plays makes Omni rebuild the hidden voice with a short crossfade, so this lands live, no stop or reopen needed.
+function mergeLive(addL, addP){
+  addL = addL || {}; addP = addP || [];
+  // Omni holds 50 lines a track in all. New lines get up to NEW_MAX of them (first ones first, taken a layer at a time),
+  // hers fill the rest in her order; any of hers that don't fit are kept in localStorage omniplus.bumped, not lost.
+  const LY = ['foundation', 'current', 'surface'], CAP = 50, NEW_MAX = 32;
+  try {
+    const cur = (OMNI.get() || {}).lines || {}, fresh = {}, mine = {};
+    const want = new Set(LY.flatMap(l => (addL[l] || []).map(String)));
+    for (const l of LY) {
+      fresh[l] = [...new Set((addL[l] || []).map(String).filter(Boolean))];
+      mine[l] = (cur[l] || []).map(x => typeof x === 'string' ? { t: x, f: '' } : x).filter(x => x && x.t && !want.has(x.t));
+    }
+    const out = { foundation: [], current: [], surface: [] }, take = (src, n, pick) => {
+      let used = 0, more = true;
+      for (let k = 0; more && used < n; k++) { more = false; for (const l of LY) { if (used >= n) break; if (k < src[l].length) { out[l].push(pick(src[l][k])); used++; more = true; } } }
+      return used;
+    };
+    const kept = take(fresh, NEW_MAX, t => ({ t, f: '' }));
+    const keptMine = take(mine, CAP - kept, x => x);
+    const placed = new Set(LY.flatMap(l => out[l].map(x => x.t)));
+    const bumped = LY.flatMap(l => mine[l].filter(x => !placed.has(x.t)).map(x => ({ l, t: x.t })));
+    if (bumped.length) { try { const old = JSON.parse(safeGet('omniplus.bumped') || '[]'); const seen = new Set(old.map(x => x.t)); localStorage.setItem('omniplus.bumped', JSON.stringify([...old, ...bumped.filter(x => !seen.has(x.t))].slice(-300))); } catch (e) {} }
+    // her lines first in each layer (her order), the new ones after
+    const fin = {}; for (const l of LY) { const nw = out[l].filter(x => want.has(x.t)), hers = out[l].filter(x => !want.has(x.t)); fin[l] = [...hers, ...nw]; }
+    OMNI.set({ lines: fin });
+    mergeLive.last = { added: kept, kept: keptMine, bumped: bumped.length };
+  } catch (e) { return false; }
+  try {
+    for (const p of V.programs || []) {
+      if (p.captions !== 'own') continue;
+      const have = String(p.phrases || '').split('\n').map(s => s.trim()).filter(Boolean), seen = new Set(have);
+      p.phrases = [...have, ...addP.filter(x => !seen.has(x))].join('\n');
+    }
+    vsave(); if (typeof renderVisual === 'function') renderVisual();
+  } catch (e) {}
+  return true;
+}
+/* ---------- 🔴 Live lines: Claude threads drop forge-brain/live-lines.json in the project folder
+   ({ v, note, lines: {foundation, current, surface}, adultLines: {…}, phrases: [], adultPhrases: [] }).
+   The Plus page checks it every minute and merges a new v into what is loaded, while it plays. claude.ai only. ---------- */
+const LIVE_FILE = 'forge-brain/live-lines.json', LIVE_KEY = 'omniplus.live';
+let liveT = null;
+async function liveLinesCheck(){
+  if (typeof filesCap === 'undefined' || !filesCap) return;
+  let j = null;
+  try { const x = await filesCap.read(LIVE_FILE, { length: 60000 }); j = JSON.parse(new TextDecoder().decode(x.bytes)); }
+  catch (e) { if (e && (e.code === 'not_granted' || e.code === 'unsupported')) { clearInterval(liveT); liveT = null; } return; }
+  if (!j || !j.v || safeGet(LIVE_KEY) === String(j.v)) return;
+  const ad = adultOn(), L = {};
+  for (const l of ['foundation', 'current', 'surface']) L[l] = [...((j.lines || {})[l] || []), ...(ad ? ((j.adultLines || {})[l] || []) : [])].map(String);
+  const P = [...(j.phrases || []), ...(ad ? (j.adultPhrases || []) : [])].map(String);
+  if (!mergeLive(L, P)) return;
+  try { localStorage.setItem(LIVE_KEY, String(j.v)); } catch (e) {}
+  ptoast('🔴 New lines just landed live' + (j.note ? ': ' + String(j.note).slice(0, 120) : '') + '. ' + (mergeLive.last && mergeLive.last.bumped ? `A track holds 50 lines, so ${mergeLive.last.bumped} older line${mergeLive.last.bumped === 1 ? ' is' : 's are'} set aside, not deleted.` : 'Your own lines stayed.'));
+}
+function liveBoot(){ setTimeout(liveLinesCheck, 6000); liveT = setInterval(liveLinesCheck, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && liveT) liveLinesCheck(); }); }

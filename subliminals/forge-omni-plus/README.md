@@ -87,3 +87,7 @@ Pick the voice she reads and trances with in her ⚙, and press **▶ Hear her**
 - `build.py`: writes `index.html` = Omni + the add-on. Omni's own code is never edited.
 
 Rebuild with `python3 build.py`, then republish `index.html` to the artifact URL above.
+
+## 📸 VRChat
+
+The camera tab in Nova's window. Nova takes pictures in VRChat through VRChat's OSC camera: snap, selfie, timer, photoshoots, the chatbox, and your newest photos, which can go into a **📸 VRChat** visual program. It needs the small link in [`vrchat-bridge/`](vrchat-bridge/README.md) running on the PC. Off by default, and off means off: no calls while it's off, the Off switch closes the camera and quits the link, and the link quits by itself after 15 idle minutes.
