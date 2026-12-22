@@ -3633,20 +3633,46 @@ function sonaBoot(){
    puppy girl online (posting her content, working on her avatars) and stay horny. Runs once per tune version on whatever
    is loaded right now, whatever look she's on: her own lines stay, the creator-pup lines join each layer, and every
    visuals program with its own phrases gets the creator-pup phrases too. ---------- */
-const TUNE_KEY = 'omniplus.tune', TUNE_NOW = 'creatorPup3';
+const TUNE_KEY = 'omniplus.tune', TUNE_NOW = 'creatorPup4';
 function creatorPupTune(force){
   if (!force && safeGet(TUNE_KEY) === TUNE_NOW) return false;
   const pup = SONAS.pup, heat = pup.packs.puppyHeat;
-  const addL = adultOn() ? { foundation: [...pup.lines.foundation, ...heat.lines.foundation], current: [...pup.lines.current, ...heat.lines.current], surface: [...pup.lines.surface, ...heat.lines.surface] } : pup.lines;
+  // newest focus first (VRChat, content there, succeeding, horny bimbo), then the heat lines, then the first creator-pup set
+  const addL = {}; for (const l of ['foundation', 'current', 'surface']) addL[l] = [...pup.lines[l].slice(8), ...(adultOn() ? heat.lines[l] : []), ...pup.lines[l].slice(0, 8)];
   const addP = [...pup.packs.puppy.prog.phrases, ...(adultOn() ? heat.prog.phrases : [])];
+  if (!mergeLive(addL, addP)) return false;
+  try { localStorage.setItem(TUNE_KEY, TUNE_NOW); } catch (e) {}
+  ptoast('🐾📲 Your background subs now carry the puppy girl online lines: post it, build your avatars, go on VRChat, make content there, succeed, stay a horny bimbo. ' + (mergeLive.last && mergeLive.last.bumped ? `A track holds 50 lines, so ${mergeLive.last.bumped} older line${mergeLive.last.bumped === 1 ? ' is' : 's are'} set aside, not deleted.` : 'Your own lines stayed.'));
+  return true;
+}
+// adds lines to each layer (within Omni's 50-line track) and phrases to every own-phrase visuals program. Changing lines while a session
+// plays makes Omni rebuild the hidden voice with a short crossfade, so this lands live, no stop or reopen needed.
+function mergeLive(addL, addP){
+  addL = addL || {}; addP = addP || [];
+  // Omni holds 50 lines a track in all. New lines get up to NEW_MAX of them (first ones first, taken a layer at a time),
+  // hers fill the rest in her order; any of hers that don't fit are kept in localStorage omniplus.bumped, not lost.
+  const LY = ['foundation', 'current', 'surface'], CAP = 50, NEW_MAX = 32;
   try {
-    const cur = (OMNI.get() || {}).lines || {}, out = {};
-    for (const l of ['foundation', 'current', 'surface']) {
-      const have = (cur[l] || []).map(x => typeof x === 'string' ? { t: x, f: '' } : x).filter(x => x && x.t);
-      const seen = new Set(have.map(x => x.t));
-      out[l] = [...have, ...(addL[l] || []).filter(t => !seen.has(t)).map(t => ({ t, f: '' }))];
+    const cur = (OMNI.get() || {}).lines || {}, fresh = {}, mine = {};
+    const want = new Set(LY.flatMap(l => (addL[l] || []).map(String)));
+    for (const l of LY) {
+      fresh[l] = [...new Set((addL[l] || []).map(String).filter(Boolean))];
+      mine[l] = (cur[l] || []).map(x => typeof x === 'string' ? { t: x, f: '' } : x).filter(x => x && x.t && !want.has(x.t));
     }
-    OMNI.set({ lines: out });
+    const out = { foundation: [], current: [], surface: [] }, take = (src, n, pick) => {
+      let used = 0, more = true;
+      for (let k = 0; more && used < n; k++) { more = false; for (const l of LY) { if (used >= n) break; if (k < src[l].length) { out[l].push(pick(src[l][k])); used++; more = true; } } }
+      return used;
+    };
+    const kept = take(fresh, NEW_MAX, t => ({ t, f: '' }));
+    const keptMine = take(mine, CAP - kept, x => x);
+    const placed = new Set(LY.flatMap(l => out[l].map(x => x.t)));
+    const bumped = LY.flatMap(l => mine[l].filter(x => !placed.has(x.t)).map(x => ({ l, t: x.t })));
+    if (bumped.length) { try { const old = JSON.parse(safeGet('omniplus.bumped') || '[]'); const seen = new Set(old.map(x => x.t)); localStorage.setItem('omniplus.bumped', JSON.stringify([...old, ...bumped.filter(x => !seen.has(x.t))].slice(-300))); } catch (e) {} }
+    // her lines first in each layer (her order), the new ones after
+    const fin = {}; for (const l of LY) { const nw = out[l].filter(x => want.has(x.t)), hers = out[l].filter(x => !want.has(x.t)); fin[l] = [...hers, ...nw]; }
+    OMNI.set({ lines: fin });
+    mergeLive.last = { added: kept, kept: keptMine, bumped: bumped.length };
   } catch (e) { return false; }
   try {
     for (const p of V.programs || []) {
@@ -3656,10 +3682,28 @@ function creatorPupTune(force){
     }
     vsave(); if (typeof renderVisual === 'function') renderVisual();
   } catch (e) {}
-  try { localStorage.setItem(TUNE_KEY, TUNE_NOW); } catch (e) {}
-  ptoast('🐾📲 Your background subs now carry the puppy girl online lines: post it, build your avatars, go on VRChat, make content there, succeed, stay a horny bimbo. Your own lines stayed.');
   return true;
 }
+/* ---------- 🔴 Live lines: Claude threads drop forge-brain/live-lines.json in the project folder
+   ({ v, note, lines: {foundation, current, surface}, adultLines: {…}, phrases: [], adultPhrases: [] }).
+   The Plus page checks it every minute and merges a new v into what is loaded, while it plays. claude.ai only. ---------- */
+const LIVE_FILE = 'forge-brain/live-lines.json', LIVE_KEY = 'omniplus.live';
+let liveT = null;
+async function liveLinesCheck(){
+  if (typeof filesCap === 'undefined' || !filesCap) return;
+  let j = null;
+  try { const x = await filesCap.read(LIVE_FILE, { length: 60000 }); j = JSON.parse(new TextDecoder().decode(x.bytes)); }
+  catch (e) { if (e && (e.code === 'not_granted' || e.code === 'unsupported')) { clearInterval(liveT); liveT = null; } return; }
+  if (!j || !j.v || safeGet(LIVE_KEY) === String(j.v)) return;
+  const ad = adultOn(), L = {};
+  for (const l of ['foundation', 'current', 'surface']) L[l] = [...((j.lines || {})[l] || []), ...(ad ? ((j.adultLines || {})[l] || []) : [])].map(String);
+  const P = [...(j.phrases || []), ...(ad ? (j.adultPhrases || []) : [])].map(String);
+  if (!mergeLive(L, P)) return;
+  try { localStorage.setItem(LIVE_KEY, String(j.v)); } catch (e) {}
+  ptoast('🔴 New lines just landed live' + (j.note ? ': ' + String(j.note).slice(0, 120) : '') + '. ' + (mergeLive.last && mergeLive.last.bumped ? `A track holds 50 lines, so ${mergeLive.last.bumped} older line${mergeLive.last.bumped === 1 ? ' is' : 's are'} set aside, not deleted.` : 'Your own lines stayed.'));
+}
+function liveBoot(){ setTimeout(liveLinesCheck, 6000); liveT = setInterval(liveLinesCheck, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && liveT) liveLinesCheck(); }); }
 
 /* ---------- 📸 VRChat: Nova takes pictures in VRChat ----------
    Talks to Nova's VRChat link (vrchat-bridge/nova_vrchat.py on Del's PC, http://127.0.0.1:9070), which turns clicks into
@@ -4300,8 +4344,8 @@ const aiReady = (async () => {
   $('#ai-avail').textContent = sampler ? (window.__omniHub ? 'Ready. Uses the brain Front Stage is set to.' : 'Ready. Uses your Claude account.') : 'AI is not available in this view.';
   renderBrain();
 })();
-brainBoot(); tonightBoot(); renderAdult(); sonaBoot(); vrcBoot(); creatorPupTune();
-window.SubliminalOmniPlus = Object.freeze({ visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, sona: k => sonaSet(k === undefined ? '' : String(k || '')), puppy: on => sonaSet(on === false ? '' : 'pup') === 'pup', bunny: on => sonaSet(on === false ? '' : 'bunny') === 'bunny', vrchat: { on: v => v === undefined ? vrcOn : setVrc(!!v), linked: () => vrcUp, snap: o => vrcSnap(o || {}), open: () => { toggleChat(true); openVrcTab(); } }, ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
+brainBoot(); tonightBoot(); renderAdult(); sonaBoot(); vrcBoot(); creatorPupTune(); liveBoot();
+window.SubliminalOmniPlus = Object.freeze({ liveCheck: () => liveLinesCheck(), visuals: { play: () => { showVisuals(true); playV(false); return vPlaying; }, stop: () => { stopV(); setDock(false); return vPlaying; }, side: on => { setDock(on !== false); if (!vPlaying) playV(false); return docked; }, programs: () => V.programs.map(p => ({ name: p.name, on: p.on, images: imgCount(p) })) }, nova: { open: () => toggleChat(true), close: () => toggleChat(false), say: t => sendChat(String(t || '')) }, make: async goal => { await aiReady; return makeFromGoal(goal); }, tonight: { ensure: () => ensureTonight(), open: () => { toggleChat(true); openTonightTab(); }, play: () => playTonight(), state: () => tonightState() }, adult: on => { setAdult(!!on); return adultOn(); }, sona: k => sonaSet(k === undefined ? '' : String(k || '')), puppy: on => sonaSet(on === false ? '' : 'pup') === 'pup', bunny: on => sonaSet(on === false ? '' : 'bunny') === 'bunny', vrchat: { on: v => v === undefined ? vrcOn : setVrc(!!v), linked: () => vrcUp, snap: o => vrcSnap(o || {}), open: () => { toggleChat(true); openVrcTab(); } }, ready: () => aiReady.then(() => !!sampler), brain: { learn: (t, src) => !!learn(t, src || 'outside'), facts: () => BR.facts.map(f => ({ text: f.text, src: f.src })), pull: () => pullAgents('click') } });
 })();
 
 </script>
