@@ -55,7 +55,7 @@ On Front Stage the 🌀 Forge tab glows gold and says *Tonight's sub* when one i
 
 Two critter-girl looks sit next to 💋 Bimbo in the look row. Omni's own looks live inside its code, so these ride on Bimbo: Bimbo's sound and AI brief, plus their own colors, starter lines, packs and Nova's voice.
 
-- **🐾 Puppy**: caramel and bubblegum, a paw in the logo. The starter lines are collared, praise-hungry and bouncy.
+- **🐾 Puppy**: caramel and bubblegum, a paw in the logo. The starter lines are collared and horny, about VRChat attention, 3D models, taking pictures and a girlier voice (`VR_LINES` in `plus/sona.js`). The old posting and content lines are set aside in `POST_LINES`, and `vrGirlTune()` takes them out of whatever is loaded, once.
 - **🐰 Bunny**: snowy white and soft pink, bunny ears in the logo. A bunny is Del's own sona.
 - **Starter lines** swap in only if your lines are untouched. Otherwise the **🐾/🐰 starter lines** button brings them in.
 - **Nova** plays along: she's a pup or a bunny too while the look is on. She greets you in that voice, and little paws or bunnies hop over her portrait.
