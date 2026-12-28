@@ -150,19 +150,17 @@ async function startTrance(){
   try { o.requestFullscreen && o.requestFullscreen().catch(() => {}); } catch (e) {}
   let pi = 0; const ph = $('#trPhrase');
   TR.phraseT = setInterval(() => { if (!c.phrases.length) return; ph.textContent = c.phrases[pi++ % c.phrases.length]; ph.classList.remove('in'); void ph.offsetWidth; ph.classList.add('in'); }, 7000);
-  TR.tick = setInterval(() => { const s = Math.round((Date.now() - me.t0) / 1000); $('#trTime').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' / ' + c.minutes + ':00'; }, 1000);
+  TR.tick = setInterval(() => { const s = Math.round((Date.now() - me.t0) / 1000); $('#trTime').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' · loops until you wake'; }, 1000);
   OMNI.set({ session: c.minutes });
   OMNI.play().catch(() => {});
   for (const s of c.script.induction) { if (me.stop) return true; await speakQ(s); await wait(2200); }
   for (const s of c.script.deepener) { if (me.stop) return true; await speakQ(s, 0.8); await wait(3200); }
-  // through the session: one affirmation every ~45 s, in "you", until the track ends
+  // then one affirmation every ~45 s, in "you", looping until they wake up (Esc, space or the wake button)
   const all = [...c.lines.foundation, ...c.lines.current, ...c.lines.surface].filter(Boolean); let ai = 0;
-  const end = me.t0 + c.minutes * 60000;
-  while (!me.stop && Date.now() < end - 40000) {
+  while (!me.stop) {
     await wait(42000 + Math.random() * 8000); if (me.stop) return true;
     if (all.length) await speakQ(asYou(all[ai++ % all.length]), 0.82);
   }
-  if (!me.stop) await endTrance('done');
   return true;
 }
 async function endTrance(how){

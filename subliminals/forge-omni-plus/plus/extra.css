@@ -109,3 +109,12 @@ html[data-sona="bunny"] #trance .tr-spiral{background:repeating-conic-gradient(f
 html[data-sona="bunny"] #trance{background:radial-gradient(circle at 50% 45%,#2a2238,#07060b 70%)}
 @media (prefers-reduced-motion:reduce){.fx .nv-crit i{animation:none;display:none}}
 .fx .cw-retry{margin-top:8px}
+
+/* 📸 VRChat tab */
+.fx .vr-status{margin:0;padding:8px 12px;border-radius:12px;background:var(--well,#0E0C12);border:1px solid var(--line,#2E2737)}
+.fx .vr-status[data-up="1"]{border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:var(--ink,#fff)}
+.fx .vr-status[data-up="0"]{border-color:#c9a23a66}
+.fx .vr-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fx .vr-gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--line,#2E2737)}
+.fx #vr-tools,.fx #vr-start{display:grid;gap:10px}
+.fx #vr-tools[hidden],.fx #vr-start[hidden]{display:none}
