@@ -61,6 +61,7 @@ Two critter-girl looks sit next to 💋 Bimbo in the look row. Omni's own looks 
 - **Nova** plays along: she's a pup or a bunny too while the look is on. She greets you in that voice, and little paws or bunnies hop over her portrait.
 - **Packs**: 🐾 Puppy and 🐰 Bunny join the Visuals tab. With adult mode on, 🔞🐾 Puppy in heat and 🔞🐰 Bunny in season appear too.
 - **Your sona**: give her a name and a look in Nova's ⚙. Nova uses it while that look is on, and in tonight's subs.
+- **Each look keeps its own lines:** switching looks saves the lines and sound you had, and brings back the ones that look had (or its starter set the first time). Kept in this browser.
 - Picking any of Omni's looks takes the ears off. The look is remembered between visits, and tonight's sub can pick it.
 
 ## 🔞 Adult mode

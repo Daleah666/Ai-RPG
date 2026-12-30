@@ -50,7 +50,7 @@ const SONAS = {
           current: ['I beg so prettily for attention and I get it', 'My mouth waters when I hear good girl', 'Showing off my body and my avatar makes me horny and proud', 'I am always in heat and always creating', 'I present myself proudly online, tail up'],
           surface: ['Wet and wagging', 'Horny avatar girl', 'Leash me and watch me', 'Horny little bitch in heat']
         },
-        prog: { name: '🔞🐾 In heat', phrases: ['Needy pup', 'Beg', 'Good girl', 'Tongue out', 'Post it', 'In heat', 'Tail up', 'Show them', 'Leash me', 'Present', 'Dripping', 'Pose for them', 'Lewd avatar', 'Horny bitch'] } }
+        prog: { name: '🔞🐾 In heat', phrases: ['Needy pup', 'Beg', 'Good girl', 'Tongue out', 'Wag for it', 'In heat', 'Tail up', 'Show them', 'Leash me', 'Present', 'Dripping', 'Pose for them', 'Lewd avatar', 'Horny bitch'] } }
     }
   },
   bunny: {
@@ -259,3 +259,34 @@ async function liveLinesCheck(){
 }
 function liveBoot(){ setTimeout(liveLinesCheck, 6000); liveT = setInterval(liveLinesCheck, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && liveT) liveLinesCheck(); }); }
+/* ---------- 🎀 Each look keeps its own lines (Dec 27 2026). Switching a look used to keep the same lines, so only the colors changed.
+   Now the lines and sound on screen are saved under the look you leave, and the look you pick brings back its own (or its starter
+   set the first time). Kept in localStorage omniplus.lookLines. Packs, Tonight and saved tracks load their own lines and skip this. ---------- */
+const LOOK_KEY = 'omniplus.lookLines';
+const LOOK_NAMES = { studio: 'Studio', feminine: '♀ Feminine', bimbo: '💋 Bimbo', trance: '🌀 Trance', submission: '⛓️ Submission', pup: '🐾 Puppy', bunny: '🐰 Bunny' };
+const lookNow = () => sonaNow() || document.documentElement.getAttribute('data-theme') || 'studio';
+function lookSnap(){ const c = omniGet(); return JSON.parse(JSON.stringify({ goal: c.goal, lines: c.lines, delivery: c.delivery, sound: c.sound })); }
+function lookSwap(from, snap){
+  const to = lookNow(); if (to === from || !snap || !snap.lines) return false;
+  let all = {}; try { all = JSON.parse(safeGet(LOOK_KEY) || '{}') || {}; } catch (e) {}
+  all[from] = snap;
+  // the old lines must be safely stored before anything replaces them
+  try { localStorage.setItem(LOOK_KEY, JSON.stringify(all)); } catch (e) { OMNI.set(snap); ptoast('Your browser storage is full, so your lines stayed as they were.'); return false; }
+  const vol = ((omniGet().sound || {}).mix || {}).master, had = all[to];
+  if (had && had.lines) OMNI.set({ goal: had.goal, lines: had.lines, delivery: had.delivery, sound: had.sound });
+  else if (SONAS[to]) sonaStarter(true);
+  else if (to === 'studio') OMNI.set({ goal: 'Get on VRChat, build my 3D models, take pictures and find my girly voice', lines: asLines(VR_LINES) });
+  else { const st = $('#femStarter'); if (st) st.click(); noteStarterGoal(omniGoal()); }
+  if (Number.isFinite(vol)) OMNI.set({ sound: { mix: { master: vol } } });
+  const n = Object.values(omniGet().lines || {}).reduce((a, x) => a + x.length, 0);
+  ptoast((LOOK_NAMES[to] || to) + (had ? ': your ' + n + ' saved lines are back.' : ': ' + n + ' new lines are in.') + ' Your ' + (LOOK_NAMES[from] || from) + ' lines are saved for when you switch back.');
+  return true;
+}
+function lookBoot(){
+  // capture on the document, so this reads the lines before any look button changes them. Clicks made by code are skipped.
+  document.addEventListener('click', e => {
+    if (!e.isTrusted || !e.target.closest) return;
+    if (e.target.closest('#themeSeg button')) { const from = lookNow(), snap = lookSnap(); setTimeout(() => lookSwap(from, snap), 0); }
+    else if (e.target.closest('#techSeg button')) setTimeout(() => ptoast('That changes how the AI writes. Press “Write them with AI” to get new lines in this style.'), 0);
+  }, true);
+}
